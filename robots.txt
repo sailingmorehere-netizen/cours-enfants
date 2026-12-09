@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sailingmorehere-netizen.github.io/cours-enfants/sitemap.xml
