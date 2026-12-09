@@ -13,6 +13,17 @@
     --creme:#FFF8EC; --soleil:#FFB703; --ciel:#118AB2; --corail:#EF476F;
     --herbe:#2A9D8F; --encre:#24303F; --doux:#5F6F80; --bord:#E9D8B4;
   }
+  /* La page des cours porte un thème proche mais distinct : fond plus froid, accents verts.
+     Même famille, on ne se trompe pas de page. */
+  body.cours{--creme:#F4FAF9;--bord:#D5E6E2;--soleil:#63BFA5;--corail:#E2627E;--ciel:#1B7F9E;--herbe:#1E8A76}
+  body.cours .bandeau{background:
+    radial-gradient(circle at 12% 20%,#CFF0E4 0 52px,transparent 53px),
+    radial-gradient(circle at 88% 14%,#CFE7F4 0 38px,transparent 39px),
+    radial-gradient(circle at 96% 60%,#FBDDE6 0 42px,transparent 43px),var(--creme)}
+  body.cours .onglets a.actif{border-color:#3D9C85;box-shadow:0 2px 0 #34846F}
+  body.cours .onglets a.actif .gros,body.cours summary .compte{color:#06312A}
+  body.cours .onglets a.actif .petit{color:#0C463C}
+  body.cours details.filtres > summary{background:#fff;box-shadow:0 3px 0 #D9E7E4}
   *{box-sizing:border-box}
   body{margin:0;background:var(--creme);color:var(--encre);
     font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.45;
