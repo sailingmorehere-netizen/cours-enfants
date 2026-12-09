@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Activités pour Enfants — les cours de la semaine autour de Lugrin</title>
-<meta name="description" content="Les cours de la semaine des enfants de 3 à 14 ans, à 45 minutes de route de Lugrin">
+<title>Activités pour Enfants — les vacances des enfants autour de Lugrin</title>
+<meta name="description" content="Où mettre les enfants pendant les vacances, à 45 minutes de route de Lugrin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
@@ -26,6 +26,14 @@
     margin:0;letter-spacing:-.5px}
   .marque span{color:var(--corail)}
   .accroche{max-width:42ch;margin:8px auto 0;color:var(--doux);font-size:17px}
+  .onglets{display:flex;gap:6px;max-width:430px;margin:16px auto 0;background:#fff;
+    border:2px solid var(--bord);border-radius:999px;padding:5px;box-shadow:0 3px 0 #EFE1C6}
+  .onglets a{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-family:"Baloo 2",sans-serif;
+    font-weight:800;font-size:15px;line-height:1.15;padding:9px 6px;border-radius:999px;color:var(--doux)}
+  .onglets a.actif{background:var(--soleil);color:#3B2900;box-shadow:inset 0 -2px 0 #D99A00}
+  .onglets a:not(.actif):hover{color:var(--encre)}
+  .onglets a:focus-visible{outline:3px solid var(--ciel);outline-offset:2px}
+  @media(max-width:370px){.onglets a{font-size:13px;padding:8px 4px}}
   details.filtres{max-width:1000px;margin:0 auto;padding:0 14px 4px;position:sticky;top:6px;z-index:9}
   details.filtres > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
     background:#fff;border:2px solid var(--bord);border-radius:16px;padding:8px 12px;font-weight:800;
@@ -94,10 +102,9 @@
   footer{max-width:1000px;margin:0 auto;padding:0 14px 60px;color:var(--doux);font-size:14px}
   footer strong{color:var(--encre)}
   .encadre{background:#FFF1D6;border-radius:20px;padding:16px 18px;margin:0 0 16px;font-size:15px}
-__QS_CSS__
-  .carte .detail{margin:6px 0 0;font-size:13.5px;color:var(--doux)}
-  .prix.vide{background:#F4F1EA;color:var(--doux);font-weight:700}
 
+  /* ── Questionnaire d'arrivée : 70 % de la hauteur, ancré en bas, jamais bloquant :
+     pas de voile, pas de flou, la page défile derrière. ── */
   .qs-ouvre-ligne{margin:0 0 12px;text-align:center}
   .qs-ouvre{font:inherit;font-weight:900;font-size:15px;padding:11px 20px;border-radius:999px;cursor:pointer;
     border:2px solid var(--corail);background:var(--corail);color:#fff;box-shadow:0 4px 0 #C22F53}
@@ -131,10 +138,9 @@ __QS_CSS__
   .qs-p{justify-content:center;background:var(--corail);border-color:var(--corail);color:#fff;font-weight:900;margin-top:6px}
   .qs-p:hover{background:#E03C63}
   .qs-l2{border-style:dashed;font-weight:700;color:var(--doux)}
-  .qs-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 10px}
+  .qs-grille{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 10px}
   .qs-grille .qs-b{justify-content:center;padding:8px 4px;margin:0;font-size:17px}
   .qs-grille .qs-n{display:none}
-  .qs-note{margin:6px 0 0;font-size:13px;color:var(--doux)}
   .qs-r{margin:6px 0 0;font-size:15px;font-weight:900;color:var(--encre)}
   .qs-rec{list-style:none;margin:0 0 10px;padding:0}
   .qs-rec li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;
@@ -142,6 +148,8 @@ __QS_CSS__
   .qs-rec b{color:var(--doux);font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
   .qs-m{flex:none;min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--ciel);
     font:inherit;font-weight:900;font-size:15px;text-decoration:underline;cursor:pointer}
+  .qs-d{display:flex;align-items:center;justify-content:center;flex:none;min-height:44px;margin-top:4px;
+    color:var(--ciel);font-weight:900;font-size:15px;text-decoration:underline}
   .qs button:focus-visible,.qs a:focus-visible{outline:3px solid var(--ciel);outline-offset:2px}
   @media (prefers-reduced-motion:no-preference){.qs{animation:qs-monte .22s ease-out}}
   @keyframes qs-monte{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
@@ -151,732 +159,739 @@ __QS_CSS__
 <body>
 <div class="bandeau">
   <h1 class="marque">Activités pour <span>Enfants</span></h1>
-  <p class="accroche">Les cours de la semaine, de 3 à 14 ans, à 45 minutes de route de Lugrin</p>
+  <p class="accroche">Où mettre les enfants pendant les vacances, à 45 minutes de route de Lugrin</p>
+  <nav class="onglets" aria-label="Choisir une section"><a href="index.html" class="actif" aria-current="page">Stages de vacances</a><a href="cours.html">Cours hebdomadaires</a></nav>
 </div>
 
 <details class="filtres" id="q">
   <summary><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
-    <span class="resume" id="resume">8 ans · 45 min</span>
+    <span class="resume" id="resume">10 ans · 45 min</span>
     <span class="modif">Filtrer</span>
-    <span class="compte" id="compte">32 cours</span>
+    <span class="compte" id="compte">18 fiches</span>
   </summary>
   <div class="panneau">
     <div class="trois">
       <div class="champ">
-        <label for="age">Âge <output id="age-out">8 ans</output></label>
-        <input type="range" id="age" min="3" max="14" value="8" step="1">
+        <label for="age">Âge <output id="age-out">10 ans</output></label>
+        <input type="range" id="age" min="3" max="17" value="10" step="1">
       </div>
       <div class="champ">
         <label for="dist">Route <output id="dist-out">45 min</output></label>
         <input type="range" id="dist" min="5" max="45" value="45" step="5">
       </div>
       <div class="champ">
-        <label for="budget">L'année <output id="budget-out">peu importe</output></label>
-        <input type="range" id="budget" min="0" max="600" value="600" step="25">
+        <label for="prix">Budget <output id="prix-out">peu importe</output></label>
+        <input type="range" id="prix" min="0" max="300" value="300" step="25">
       </div>
     </div>
     <div class="champ esp">
-      <label>Quel jour</label>
-      <div class="chips" id="jours">
-        <button type="button" class="chip" data-jour="" aria-pressed="true">Tout</button>
-        <button type="button" class="chip" data-jour="mercredi" aria-pressed="false">Mercredi</button><button type="button" class="chip" data-jour="samedi" aria-pressed="false">Samedi</button><button type="button" class="chip" data-jour="soir" aria-pressed="false">En soirée</button>
+      <label>Quand</label>
+      <div class="chips" id="quand">
+        <button type="button" class="chip" data-p="" data-s="" data-lib="toutes les vacances" aria-pressed="true">Tout</button>
+        <button type="button" class="chip" data-p="hiver" data-s="1" aria-pressed="false" data-lib="Hiver · 1re semaine">Hiver · 1re semaine<small>15 → 21 fév.</small></button><button type="button" class="chip" data-p="hiver" data-s="2" aria-pressed="false" data-lib="Hiver · 2e semaine">Hiver · 2e semaine<small>22 → 28 fév.</small></button><button type="button" class="chip" data-p="printemps" data-s="1" aria-pressed="false" data-lib="Printemps · 1re semaine">Printemps · 1re semaine<small>12 → 18 avr.</small></button><button type="button" class="chip" data-p="printemps" data-s="2" aria-pressed="false" data-lib="Printemps · 2e semaine">Printemps · 2e semaine<small>19 → 25 avr.</small></button>
       </div>
     </div>
     <div class="champ esp">
       <label>Activité</label>
       <div class="chips" id="activites">
         <button type="button" class="chip" data-type="" aria-pressed="true">Tout</button>
-        <button type="button" class="chip" data-type="sport" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg> Sport</button><button type="button" class="chip" data-type="nature" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 6 12h4l-3 5h10l-3-5h4z"/><path d="M12 17v3.5"/></svg> Plein air</button><button type="button" class="chip" data-type="arts" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg> Créatif</button><button type="button" class="chip" data-type="multi" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg> Plusieurs activités</button>
+        <button type="button" class="chip" data-type="sport" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg> Sport</button><button type="button" class="chip" data-type="nature" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 6 12h4l-3 5h10l-3-5h4z"/><path d="M12 17v3.5"/></svg> Plein air</button><button type="button" class="chip" data-type="arts" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg> Créatif</button><button type="button" class="chip" data-type="ski" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg> Ski</button><button type="button" class="chip" data-type="multi" aria-pressed="false"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg> Tout mélangé</button>
       </div>
     </div>
-    <p class="note">Un cours sans jour publié ne s'affiche pas. Un prix non publié s'écrit « prix non publié » : il n'écarte pas la fiche, on ne sait pas.
+    <div class="champ esp">
+      <label>Durée</label>
+      <div class="chips" id="duree">
+        <button type="button" class="chip" data-jours="1" aria-pressed="false">1 journée</button>
+        <button type="button" class="chip" data-jours="2" aria-pressed="false">2 à 4 jours</button>
+        <button type="button" class="chip" data-jours="5" aria-pressed="false">5 jours et +</button>
+      </div>
+    </div>
+    <p class="note">Une semaine choisie écarte les structures qui n'ont pas publié leurs dates. Prix non publiés affichés tels quels.
       <button class="reinit" id="reinit">Remettre à zéro</button></p>
   </div>
 </details>
 
 <main>
-  <p class="qs-ouvre-ligne"><button type="button" class="qs-ouvre" id="q-rouvrir">4 questions pour trouver le cours</button></p>
+  <p class="qs-ouvre-ligne"><button type="button" class="qs-ouvre" id="q-rouvrir">4 questions pour trouver l'activité</button></p>
   <div class="encadre">
-    <strong>Où on en est.</strong> 32 cours vérifiés sur 7 communes dans les
-    45 minutes autour de Lugrin, saison 2026-2027.
-    23 cours affichent leur prix annuel : les clubs publient leurs horaires plus souvent que leurs tarifs.
+    <strong>Où on en est.</strong> 18 fiches vérifiées sur 9 communes dans les
+    45 minutes autour de Lugrin. Les structures publient l'existence de leurs accueils,
+    rarement les dates, presque jamais les prix : 8 fiches ont un prix aujourd'hui. Les fiches 2027 arrivent au fur et à mesure des publications.
   </div>
   <div class="grille" id="grille">
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="9" data-age-max="10"
-        data-min="11" data-prix="180"
-        data-jours="soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏃</span>Athletic Club Évian</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Évian-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>11 min · 6,6 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>lundi 18h-19h30 (poussins)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 9 à 10 ans</span></p>
-        <div class="prix">180 € l&#x27;année, toutes catégories</div>
-        <p class="detail">Pas d&#x27;éveil athlétisme : la catégorie la plus jeune publiée est poussins.</p>
-        <a class="lien" href="https://www.monetico-online-asso.com/acevian/adhesions" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
+        data-age-max="12" data-min="17" data-prix=""
+        data-jours="1,5" data-sem="hiver:1,2 printemps:1,2"
+        data-recherche="accueil de loisirs seja publier ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🏕</span>Accueil de loisirs SEJA</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Publier</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>17 min · 10,2 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1,2" data-d="12 → 18 avr.|19 → 25 avr." data-resume="12 → 25 avr."><b>Printemps</b> 12 → 25 avr.</span></p>
+            
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
+              <span class="type">Tout mélangé</span>
+              <span class="cat" style="--cc:#2A9D8F">Accueil de loisirs</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 3 à 12 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Vacances annoncées couvertes, dates pas publiées</p>
+            <p class="tags"><span class="tag">activités manuelles</span><span class="tag">sport</span><span class="tag">sorties</span></p>
+            <p class="detail">Inscription par le portail familles de la commune</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://www.ville-publier.fr/portail-famille/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        
       </article>
 
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="6" data-age-max="6"
-        data-min="11" data-prix="142"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🎵</span>Conservatoire d&#x27;Évian — atelier d&#x27;éveil musical</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Évian-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>11 min · 6,6 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 9h-9h45</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 6 ans</span></p>
-        <div class="prix">142 € l&#x27;année, cours collectif de 45 minutes</div>
-        <p class="detail">Inscription en ligne via DuoNet ; tarif de la grille 2026-2027.</p>
-        <a class="lien" href="https://ville-evian.fr/education/conservatoire/" target="_blank" rel="noopener">Voir chez eux <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
+        data-age-max="11" data-min="26" data-prix=""
+        data-jours="1,5" data-sem="hiver:1,2 printemps:1,2"
+        data-recherche="accueil de loisirs de la ville thonon-les-bains ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🏕</span>Accueil de loisirs de la ville</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1,2" data-d="12 → 18 avr.|19 → 25 avr." data-resume="12 → 25 avr."><b>Printemps</b> 12 → 25 avr.</span></p>
+            
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
+              <span class="type">Tout mélangé</span>
+              <span class="cat" style="--cc:#2A9D8F">Accueil de loisirs</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 3 à 11 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Accueils de vacances annoncés, programme non publié</p>
+            <p class="tags"><span class="tag">trois sites : Châtelard, Grangette, Morillon</span></p>
+            <p class="detail">Page protégée contre les robots : à ouvrir dans un navigateur</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://www.espace-citoyens.net/thonon-les-bains/espace-citoyens/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Inscription en ligne</p>
       </article>
 
-      <article class="carte" style="--c:#7B61FF"
-        data-types="multi"
-        data-age-min="" data-age-max=""
-        data-min="11" data-prix=""
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
-          <span class="type">Plusieurs activités</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏕</span>Maison pour tous Alfa3a (Évian) — accueil de loisirs du mercredi</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Évian-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>11 min · 6,6 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 7h30-18h30</b></p>
-        <p class="faits"></p>
-        <div class="prix vide">Prix non publié</div>
-        <p class="detail">Âges et tarifs dans des brochures PDF inaccessibles (403) : non publiés ici.</p>
-        <a class="lien" href="https://ville-evian.fr/education/maison-pour-tous-evian/" target="_blank" rel="noopener">Voir chez eux <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="6"
+        data-age-max="12" data-min="26" data-prix="240"
+        data-jours="1,5" data-sem="hiver:1 printemps:1"
+        data-recherche="stage loisir — thonon évian grand genève fc thonon-les-bains ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⚽</span>Stage loisir — Thonon Évian Grand Genève FC</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">240 € la semaine (200 € licenciés et stagiaires déjà venus)</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
+              <span class="type">Sport</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 12 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Hiver : 1 semaine du 15 au 19 février 2027, à Thonon (complexe de St-Disdille) · Printemps : 1 semaine du 12 au 16 avril 2027, au Domaine de Blonay en Suisse — autre lieu, 40 min de route de Lugrin</p>
+            <p class="tags"><span class="tag">football</span></p>
+            <p class="detail">Demi-pension du lundi au vendredi, 9h à 17h15, repas et goûters inclus · navette Loisin/Douvaine/Sciez +40 €</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://docs.google.com/forms/d/e/1FAIpQLSezTSuc_CRMearclfkVwqvznOBLnbBAtrhstsa2veysPLT40w/viewform" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Formulaire d&#x27;inscription aux stages Foot Vacances</p>
       </article>
 
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="4" data-age-max="16"
-        data-min="11" data-prix="130"
-        data-jours="mercredi,samedi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🤾</span>Évian Sports Handball</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Évian-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>11 min · 6,6 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi (moins de 9 ans) · samedi (baby et mini-hand)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 16 ans</span></p>
-        <div class="prix">130 € l&#x27;année pour le baby hand, licence comprise</div>
-        <p class="detail">Jours lus sur le planning 2026-2027 ; tarif affiché pour 2025-2026.</p>
-        <a class="lien" href="https://www.eviansportshandball.com/adhesion/adhesion-au-club-3" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="5" data-age-max="11"
-        data-min="17" data-prix="140"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏀</span>FLAP 74 — Publier Basket</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Publier</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>17 min · 10,2 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 15h-16h (U7), 16h-17h30 (U9), 17h30-19h (U11)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 5 à 11 ans</span></p>
-        <div class="prix">140 € l&#x27;année en U7 (150 € en U9 et U11), hors adhésion</div>
-        <p class="detail">Basket 2026-2027 affiché complet ; l&#x27;adhésion au FLAP est en plus de la cotisation.</p>
-        <a class="lien" href="https://www.flap-74.fr/campagne-adhesion" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#7B61FF"
-        data-types="multi"
-        data-age-min="8" data-age-max="11"
-        data-min="17" data-prix="129"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
-          <span class="type">Plusieurs activités</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏕</span>École municipale des sports de Publier — Publier Multisport</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Publier</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>17 min · 10,2 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 9h30-11h30</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 8 à 11 ans</span></p>
-        <div class="prix">129 € l&#x27;année hors commune, de 50 à 112 € selon quotient familial</div>
-        <p class="detail">Ouvert du CE2 au CM2, 24 places, priorité aux Publiérains ; inscription au centre sportif de la Cité de l&#x27;eau.</p>
-        <a class="lien" href="https://www.ville-publier.fr/wp-content/uploads/2026/08/Publier_multisports_2026_web.pdf" target="_blank" rel="noopener">Voir chez eux <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="" data-age-max=""
-        data-min="26" data-prix=""
-        data-jours="mercredi,soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏊</span>Cercle des Nageurs de Thonon (CNT)</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 10h30-12h, lundi et vendredi 17h15-18h15 (avenirs)</b></p>
-        <p class="faits"></p>
-        <div class="prix vide">Prix non publié</div>
-        <p class="detail">Dès 6 ans au 31 décembre ; test de niveau obligatoire, âges et tarifs non publiés.</p>
-        <a class="lien" href="https://cnthonon.fr/2026/07/14/rejoins-le-cnt/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#2A9D8F"
-        data-types="nature"
-        data-age-min="7" data-age-max="17"
-        data-min="26" data-prix="280"
-        data-jours="mercredi,soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 6 12h4l-3 5h10l-3-5h4z"/><path d="M12 17v3.5"/></svg></span>
-          <span class="type">Plein air</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🧗</span>Club Alpin Français Léman — école d&#x27;escalade</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>7 groupes par âge, du mardi au vendredi en fin d&#x27;après-midi</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 7 à 17 ans</span></p>
-        <div class="prix">280 € l&#x27;année (260 € tarif allégé, 300 € tarif soutien)</div>
-        <p class="detail">Licence FFCAM 45 à 70 € en plus ; environ 25 cours et 3 sorties falaise.</p>
-        <a class="lien" href="https://cafleman.ffcam.fr/ecole-d-escalade.html" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="4" data-age-max="13"
-        data-min="26" data-prix="250"
-        data-jours="mercredi,soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🥋</span>Judo Club Thonon</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi et jeudi 18h50-19h50 (poussins) · éveil 4-5 ans</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 13 ans</span></p>
-        <div class="prix">250 € l&#x27;année pour les moins de 18 ans (204 € de cotisation + 46 € de licence)</div>
-        <p class="detail">Saison du 7 septembre 2026 au 25 juin 2027 ; éveil 4-5 ans à 210 €.</p>
+      <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="10"
+        data-age-max="15" data-min="26" data-prix=""
+        data-jours="1,2,3,4,5" data-sem="printemps:2"
+        data-recherche="judo club thonon — stages techniques thonon-les-bains ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🥋</span>Judo Club Thonon — stages techniques</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="printemps" data-n="Printemps" data-s="2" data-d="19 → 25 avr." data-resume="19 → 25 avr."><b>Printemps</b> 19 → 25 avr.</span></p>
+            
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
+              <span class="type">Sport</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 10 à 15 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Benjamins et minimes : 19 au 21 avril 2027 · cadets : 21 au 23 avril 2027 · aucun stage en février</p>
+            <p class="tags"><span class="tag">judo</span></p>
+            <p class="detail">Tarif non publié · le club renvoie aussi aux Tickets Sports de la ville pour les 6-9 ans</p>
+            
+          </div>
+        </details>
         <a class="lien" href="https://www.judoclubthonon.org/saison-2023-2024/actualites-du-club/inscriptions-20262027-1259383" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+        <p class="cta-note">Inscriptions 2026-2027 du club</p>
       </article>
 
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="6" data-age-max="12"
-        data-min="26" data-prix="264"
-        data-jours="soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🥋</span>Karaté Club Shotokan Thonon</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mardi et jeudi 18h-19h</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 12 ans</span></p>
-        <div class="prix">264 € l&#x27;année (cotisation, licence et inscription comprises)</div>
-        <p class="detail">Tarif du flyer 2025-2026 : la saison 2026-2027 n&#x27;est pas encore chiffrée en ligne.</p>
-        <a class="lien" href="https://karatethonon.fr/inscription-et-reprise/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="10"
+        data-age-max="17" data-min="26" data-prix="150"
+        data-jours="1,5" data-sem="printemps:1"
+        data-recherche="stage de comédie musicale — école de musique de thonon thonon-les-bains ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎭</span>Stage de comédie musicale — École de musique de Thonon</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">150 € la semaine</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 10 à 17 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">12 au 16 avril 2027, 14h-17h, spectacle le 16 au soir · audition le samedi 6 février 2027 à 13h30</p>
+            <p class="tags"><span class="tag">chant</span><span class="tag">danse</span><span class="tag">théâtre</span></p>
+            <p class="detail">Tous niveaux dès 10 ans · chant, danse et théâtre · présence demandée à l&#x27;audition du 6 février</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://www.helloasso.com/associations/ecole-de-musique-et-de-danse-de-thonon/evenements/stage-comedie-musical" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Inscription en ligne sur HelloAsso</p>
       </article>
 
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="" data-age-max=""
-        data-min="26" data-prix=""
-        data-jours="samedi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏹</span>Les Archers de Ripaille</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>samedi 14h-15h30 (débutants)</b></p>
-        <p class="faits"></p>
-        <div class="prix vide">Prix non publié</div>
-        <p class="detail">Âge minimum et cotisation non publiés ; un créneau du mercredi existe mais la page ne le détaille pas, il n&#x27;est donc pas annoncé ici.</p>
-        <a class="lien" href="https://www.archersderipaille.fr/contactez-nous/" target="_blank" rel="noopener">Voir chez eux <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="9"
+        data-age-max="12" data-min="26" data-prix=""
+        data-jours="2,3,4" data-sem="hiver:1"
+        data-recherche="stage théâtre de février — compagnie les enfants sauvages thonon-les-bains ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎭</span>Stage théâtre de février — Compagnie Les Enfants Sauvages</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span></p>
+            
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 9 à 12 ans</span>
+              
+            </p>
+            <p class="detail">Mardi 16 au jeudi 18 février 2027, 14h-17h (3 après-midis) · tarif pas encore en ligne</p>
+            <p class="tags"><span class="tag">théâtre</span></p>
+            <p class="detail">3 après-midis de 14h à 17h · « Tarifs et inscriptions : Bientôt en ligne ! »</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://compagnielesenfantssauvages.com/nos-cours/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        
       </article>
 
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="7" data-age-max="10"
-        data-min="26" data-prix="250"
-        data-jours="mercredi,samedi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏃</span>Thonon Athletic Club — école d&#x27;athlétisme</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 16h-17h30 (et 14h à Sciez) · samedi 10h-11h30, stade de Vongy</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 7 à 10 ans</span></p>
-        <div class="prix">250 € l&#x27;année, tee-shirt du club à 20 €</div>
-        <p class="detail">Deuxième licence dans la même famille à 220 €, deux séances d&#x27;essai possibles.</p>
-        <a class="lien" href="https://www.helloasso.com/associations/thonon-athletic-club/adhesions/adhesion-tac-2026-2027" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="5" data-age-max="15"
-        data-min="26" data-prix="110"
-        data-jours="mercredi,soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏅</span>Thonon Badminton Club (TBC74)</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 13h30-15h (minibad) · lundi soir (benjamins)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 5 à 15 ans</span></p>
-        <div class="prix">110 € l&#x27;année en minibad, licence et assurance comprises</div>
-        <p class="detail">-30 € avec le Pass&#x27;Région, -50 € avec le Pass&#x27;Sport.</p>
-        <a class="lien" href="https://tbc74.fr/new%20wordpress/index.php/tarifs-et-inscription/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="6" data-age-max="15"
-        data-min="26" data-prix="165"
-        data-jours="mercredi,soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🤺</span>Thonon Escrime Club</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 9h (M7), 11h (M9) · mardi et vendredi 17h15</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 15 ans</span></p>
-        <div class="prix">165 € l&#x27;année en initiation (M7), 200 à 290 € pour les confirmés, licence FFE incluse</div>
-        <p class="detail">Tenue à louer en plus (40 € en M7-M9). Cotisations 2026-2027 affichées.</p>
-        <a class="lien" href="https://www.thononescrimeclub.fr/page/1942564-horaires-et-categories" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="4" data-age-max="18"
-        data-min="26" data-prix="150"
-        data-jours="samedi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏒</span>Thonon Rollers — Les Cerfs</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>samedi 10h30-11h30, gymnase du lycée de la Versoie</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 18 ans</span></p>
-        <div class="prix">150 € l&#x27;année pour l&#x27;école de hockey (nés en 2019 et après)</div>
-        <p class="detail">Âge lu sur la page de l&#x27;école de patinage ; prix lu sur la page d&#x27;adhésion HelloAsso 2026-2027 du club.</p>
-        <a class="lien" href="https://www.helloasso.com/associations/thonon-rollers/adhesions/adhesion-saison-2026-2027" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="" data-age-max=""
-        data-min="26" data-prix="110"
-        data-jours="soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏐</span>Thonon Volley-Ball (TVB)</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mardi 17h30-18h30 (M7 à M11)</b></p>
-        <p class="faits"></p>
-        <div class="prix">110 € l&#x27;année pour les M9, M11 et M13 (100 € pour les M7)</div>
-        <p class="detail">Groupes M9 à M15 filles complets au 5 septembre.</p>
-        <a class="lien" href="https://www.thononvolleyball.fr/page/1542910-adhesion-jeunes-2026-2027" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="" data-age-max=""
-        data-min="26" data-prix=""
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">♟</span>Thonon Échecs</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 16h (débutants), 17h (niveau 2), Maison des associations</b></p>
-        <p class="faits"></p>
-        <div class="prix vide">Prix non publié</div>
-        <p class="detail">Cotisation non publiée ; âges par cours non détaillés.</p>
-        <a class="lien" href="https://thonon-echecs.fr/contact/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#2A9D8F"
-        data-types="nature"
-        data-age-min="6" data-age-max="10"
-        data-min="26" data-prix="190"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 6 12h4l-3 5h10l-3-5h4z"/><path d="M12 17v3.5"/></svg></span>
-          <span class="type">Plein air</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">⛵</span>Voile Thonon — SNLF</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 14h-16h30 (Optimist), de mai à octobre</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 10 ans</span></p>
-        <div class="prix">190 € la saison complète</div>
-        <p class="detail">Prérequis : un stage en école de voile et le niveau 1 FFVoile validé.</p>
-        <a class="lien" href="https://voilethonon.com/groupes-optimist-ecole-de-sport" target="_blank" rel="noopener">Voir chez eux <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="4" data-age-max="5"
-        data-min="26" data-prix="270"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">💃</span>École municipale de musique et de danse de Thonon — éveil danse</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thonon-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>26 min · 16,9 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 11h15-12h</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 5 ans</span></p>
-        <div class="prix">270 € l&#x27;année en éveil danse</div>
-        <p class="detail">Moyenne et grande section de maternelle.</p>
-        <a class="lien" href="https://www.emtl.fr/copie-de-r%C3%A9-inscriptions" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#7B61FF"
-        data-types="multi"
-        data-age-min="3" data-age-max="11"
-        data-min="27" data-prix=""
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
-          <span class="type">Plusieurs activités</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏕</span>Centre de loisirs intercommunal d&#x27;Allinges</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Allinges</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>27 min · 21,6 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi, journée</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 3 à 11 ans</span></p>
-        <div class="prix vide">Prix non publié</div>
-        <p class="detail">Tarifs fixés par délibération, non publiés ; réservation trimestrielle via le portail famille.</p>
+      <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
+        data-age-max="11" data-min="27" data-prix=""
+        data-jours="1,5" data-sem="hiver:1,2 printemps:1,2"
+        data-recherche="centre de loisirs intercommunal allinges ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🏕</span>Centre de loisirs intercommunal</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Allinges</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>27 min · 21,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1,2" data-d="12 → 18 avr.|19 → 25 avr." data-resume="12 → 25 avr."><b>Printemps</b> 12 → 25 avr.</span></p>
+            
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
+              <span class="type">Tout mélangé</span>
+              <span class="cat" style="--cc:#2A9D8F">Accueil de loisirs</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 3 à 11 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Mercredis et vacances annoncés ouverts, programme non publié</p>
+            <p class="tags"><span class="tag">jeux</span><span class="tag">grands jeux</span><span class="tag">sorties</span><span class="tag">activités manuelles</span></p>
+            <p class="detail">Tarif au quotient familial, non publié en ligne</p>
+            
+          </div>
+        </details>
         <a class="lien" href="https://espacefamille.aiga.fr/11700941" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+        <p class="cta-note">Inscription en ligne</p>
       </article>
 
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="6" data-age-max="11"
-        data-min="27" data-prix="190"
-        data-jours="mercredi,soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🤸</span>MJC Allinges — gym enfant</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Allinges</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>27 min · 21,6 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 14h-15h (CP à CM2)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 11 ans</span></p>
-        <div class="prix">190 € l&#x27;année hors commune (180 € pour les Allingeois), plus 18 € d&#x27;adhésion</div>
-        <p class="detail">Créneaux de la petite section au CM2.</p>
-        <a class="lien" href="https://mjcallinges.goasso.org" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="7"
+        data-age-max="15" data-min="27" data-prix="140"
+        data-jours="1,2,3,4,5" data-sem="hiver:1 printemps:1"
+        data-recherche="mjc allinges — stage foot freestyle allinges ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⚽</span>MJC Allinges — stage foot freestyle</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Allinges</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>27 min · 21,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">140 € adhérent · 147 € non-adhérent</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
+              <span class="type">Sport</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 7 à 15 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Hiver : du 15 au 19 février 2027 · Printemps : du 12 au 16 avril 2027</p>
+            <p class="tags"><span class="tag">football</span><span class="tag">freestyle</span></p>
+            <p class="detail">5 matinées de 9h à 12h · grande salle communale · adhésion ponctuelle 7 €</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Inscription au secrétariat de la MJC (ancienne poste, Allinges) ; adhésion ponctuelle 7 €.</p>
       </article>
 
-      <article class="carte" style="--c:#7B61FF"
-        data-types="multi"
-        data-age-min="3" data-age-max="11"
-        data-min="31" data-prix=""
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
-          <span class="type">Plusieurs activités</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏕</span>SISAM — accueil de loisirs des mercredis</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Sciez</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>31 min · 26,4 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi, journée ou demi-journée</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 3 à 11 ans</span></p>
-        <div class="prix">de 15,49 € à 48,59 € la journée selon quotient familial</div>
-        <p class="detail">Pas de forfait annuel : tarification à la journée, inscription auprès du foyer culturel.</p>
-        <a class="lien" href="https://sisam74.fr/accueil-mercredis/" target="_blank" rel="noopener">Voir chez eux <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="4"
+        data-age-max="10" data-min="27" data-prix=""
+        data-jours="1" data-sem="hiver:1 printemps:1"
+        data-recherche="mjc allinges — latino kids holidays allinges ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">💃</span>MJC Allinges — latino kids holidays</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Allinges</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>27 min · 21,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">20 € (4-5 ans) · 29 € (6-10 ans), adhérent · + 7 € non-adhérent</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 10 ans</span>
+              
+            </p>
+            <p class="detail">Une seule journée : lundi 15 février et lundi 12 avril 2027</p>
+            <p class="tags"><span class="tag">danse latino</span></p>
+            <p class="detail">4-5 ans de 10h à 12h · 6-10 ans de 14h à 17h · salle Lac/Château</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Inscription au secrétariat de la MJC.</p>
       </article>
 
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="" data-age-max=""
-        data-min="39" data-prix=""
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🏀</span>Basket Club Bas Chablais</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Douvaine</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>39 min · 32,7 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 17h30-19h (U7-U9)</b></p>
-        <p class="faits"></p>
-        <div class="prix vide">Prix non publié</div>
-        <p class="detail">Âges et cotisation non publiés sur le site.</p>
-        <a class="lien" href="https://www.bcbaschablais.com/inscription" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="6"
+        data-age-max="10" data-min="27" data-prix=""
+        data-jours="4,5" data-sem="printemps:1"
+        data-recherche="mjc allinges — stage cyanotype allinges ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎨</span>MJC Allinges — stage cyanotype</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Allinges</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>27 min · 21,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">65 € adhérent · 72 € non-adhérent</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 10 ans</span>
+              
+            </p>
+            <p class="detail">Printemps uniquement : jeudi 15 et vendredi 16 avril 2027</p>
+            <p class="tags"><span class="tag">photo</span><span class="tag">arts plastiques</span></p>
+            <p class="detail">2 matinées de 9h30 à 11h30 · salle 1 MJC</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Inscription au secrétariat de la MJC.</p>
       </article>
 
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="7" data-age-max="11"
-        data-min="39" data-prix="59"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🎨</span>MJC Chablais — arts plastiques</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Douvaine</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>39 min · 32,7 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 9h-10h30 (7-8 ans), 10h30-12h (9-11 ans)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 7 à 11 ans</span></p>
-        <div class="prix">à partir de 59,35 € l&#x27;année, selon quotient familial et commune</div>
-        <p class="detail">Une place restante au 9 décembre sur le groupe 7-8 ans.</p>
-        <a class="lien" href="https://douvaine.goasso.org/compte/inscription" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="4"
+        data-age-max="12" data-min="27" data-prix=""
+        data-jours="4" data-sem="hiver:1 printemps:1"
+        data-recherche="mjc allinges — atelier sophrologie allinges ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🧘</span>MJC Allinges — atelier sophrologie</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Allinges</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>27 min · 21,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">25 € adhérent · 32 € non-adhérent</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
+              <span class="type">Tout mélangé</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 12 ans</span>
+              
+            </p>
+            <p class="detail">Jeudi 18 février et jeudi 15 avril 2027</p>
+            <p class="tags"><span class="tag">sophrologie</span><span class="tag">bien-être</span></p>
+            <p class="detail">Un atelier de 14h à 16h avec Stéphanie Roch · salle Lac/Château</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Réservation au secrétariat de la MJC.</p>
       </article>
 
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="8" data-age-max="15"
-        data-min="39" data-prix="66"
-        data-jours="soir">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🎭</span>MJC Chablais — cirque (SolCirk)</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Douvaine</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>39 min · 32,7 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mardi 17h30-19h, gymnase intercommunal</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 8 à 15 ans</span></p>
-        <div class="prix">à partir de 66,13 € l&#x27;année, selon quotient familial et commune</div>
-        <p class="detail">Complet, liste d&#x27;attente ; autres créneaux à Ballaison (mercredi) et Bons-en-Chablais (jeudi).</p>
-        <a class="lien" href="https://douvaine.goasso.org/compte/inscription" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="6"
+        data-age-max="12" data-min="30" data-prix="162"
+        data-jours="1,2,3,4,5,6" data-sem="hiver:1,2"
+        data-recherche="esf thollon-les-mémises — cours collectifs enfants thollon-les-mémises ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⛷</span>ESF Thollon-les-Mémises — cours collectifs enfants</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Thollon-les-Mémises</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>30 min · 14,5 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span></p>
+            <div class="prix">dès 162 € les 5 ou 6 cours</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
+              <span class="type">Ski</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 12 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Semaines du 13 et du 20 février 2027 réservables · les cours n&#x27;ont lieu que pendant les vacances scolaires françaises · rien de publié pour avril</p>
+            <p class="tags"><span class="tag">ski alpin</span></p>
+            <p class="detail">Flocon dès 162 € · niveaux étoiles dès 201 € · formule journée 250 €</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://www.esfthollon.com/fr/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Sélectionner la semaine puis « Réserver » sur le site de l&#x27;ESF.</p>
       </article>
 
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="7" data-age-max="10"
-        data-min="39" data-prix="42"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">💃</span>MJC Chablais — danse classique</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Douvaine</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>39 min · 32,7 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 11h15-12h15 (7-10 ans)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 7 à 10 ans</span></p>
-        <div class="prix">à partir de 42,29 € l&#x27;année, selon quotient familial et commune</div>
-        <p class="detail">Complet, liste d&#x27;attente ; éveil danse 4-5 ans aussi proposé.</p>
-        <a class="lien" href="https://douvaine.goasso.org/compte/inscription" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
+        data-age-max="12" data-min="41" data-prix=""
+        data-jours="2,5" data-sem="hiver:1,2 printemps:1,2"
+        data-recherche="accueil de loisirs fol 74 bons-en-chablais ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🏕</span>Accueil de loisirs FOL 74</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Bons-en-Chablais</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>41 min · 32,8 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1,2" data-d="12 → 18 avr.|19 → 25 avr." data-resume="12 → 25 avr."><b>Printemps</b> 12 → 25 avr.</span></p>
+            
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
+              <span class="type">Tout mélangé</span>
+              <span class="cat" style="--cc:#2A9D8F">Accueil de loisirs</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 3 à 12 ans</span>
+              
+            </p>
+            <p class="detail">Ouvert toutes les vacances sauf Noël et la dernière semaine d&#x27;août</p>
+            <p class="tags"><span class="tag">thème de l&#x27;année</span><span class="tag">forfaits 2, 3 ou 5 jours</span><span class="tag">animateurs BAFA</span></p>
+            <p class="detail">Tarif CAF et conditions de la FOL, pas publié en ligne</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://fol74.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Portail familles FOL 74</p>
       </article>
 
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="6" data-age-max="10"
-        data-min="39" data-prix="42"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🎭</span>MJC Chablais — théâtre du mercredi</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Douvaine</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>39 min · 32,7 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 13h15-14h15 (6-7 ans)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 10 ans</span></p>
-        <div class="prix">à partir de 42,29 € l&#x27;année, selon quotient familial et commune</div>
-        <p class="detail">Trois groupes de 6 à 10 ans, complets en décembre.</p>
-        <a class="lien" href="https://douvaine.goasso.org/compte/inscription" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="3"
+        data-age-max="12" data-min="41" data-prix="130"
+        data-jours="1,5" data-sem="hiver:1,2"
+        data-recherche="esf vallée verte — les habères habère-poche ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⛷</span>ESF Vallée Verte — Les Habères</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Habère-Poche</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>41 min · 34,1 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span></p>
+            <div class="prix">130 € les 6 cours du matin (160 € en groupe de 7 maximum)</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
+              <span class="type">Ski</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 3 à 12 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">6 cours du dimanche au vendredi, semaines de février 2027 réservables · rien de publié pour avril</p>
+            <p class="tags"><span class="tag">ski alpin</span><span class="tag">jardin d&#x27;enfants</span></p>
+            <p class="detail">9h-11h · Club Piou Piou dès 4 ans, cours privé dès 3 ans à 36 € les 30 min · jardin d&#x27;enfants 9h-17h</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://www.esf-valleeverte.com/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        
       </article>
 
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="6" data-age-max="8"
-        data-min="39" data-prix="215"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">♟</span>MJC Chablais — échecs</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Douvaine</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>39 min · 32,7 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 15h-16h (6-8 ans), 16h (9-18 ans)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 8 ans</span></p>
-        <div class="prix">215,16 € l&#x27;année, adhésion MJC et licence FFE comprises</div>
-        <p class="detail">Inscription directe auprès du club de Veigy.</p>
-        <a class="lien" href="https://echecs-veigy.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="6"
+        data-age-max="12" data-min="42" data-prix="168"
+        data-jours="1,2,3,4,5,6" data-sem="hiver:1,2 printemps:1"
+        data-recherche="esf la chapelle-d&#x27;abondance — cours collectifs enfants la chapelle-d&#x27;abondance ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⛷</span>ESF La Chapelle-d&#x27;Abondance — cours collectifs enfants</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>La Chapelle-d&#x27;Abondance</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>42 min · 34,9 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">168 € les 5 ou 6 cours du matin</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
+              <span class="type">Ski</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 12 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Semaines du 13 et du 20 février 2027 réservables · également la semaine du 10 avril 2027</p>
+            <p class="tags"><span class="tag">ski alpin</span></p>
+            <p class="detail">Flocon à 3e étoile · même tarif pour 5 ou 6 cours · formule « Max 6 » (groupe de 6) à 250 €</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://www.esf-lachapelle74.com/enfants/cours-ski/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Choisir la semaine puis « Réserver » : paiement en ligne sur le site de l&#x27;ESF.</p>
       </article>
 
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="4" data-age-max="5"
-        data-min="39" data-prix="42"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🎵</span>MJC Chablais — éveil musical et poésie</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Douvaine</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>39 min · 32,7 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 15h45-16h30</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 5 ans</span></p>
-        <div class="prix">à partir de 42,29 € l&#x27;année, selon quotient familial et commune</div>
-        <p class="detail">Moyenne et grande sections ; éveil musical baby (6 mois-3 ans) aussi.</p>
-        <a class="lien" href="https://douvaine.goasso.org/compte/inscription" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="6"
+        data-age-max="12" data-min="44" data-prix="175"
+        data-jours="1,5" data-sem="hiver:1,2"
+        data-recherche="esf saint-jean-d&#x27;aulps — cours collectifs enfants saint-jean-d&#x27;aulps ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⛷</span>ESF Saint-Jean-d&#x27;Aulps — cours collectifs enfants</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Saint-Jean-d&#x27;Aulps</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>44 min · 38,1 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span></p>
+            <div class="prix">175 € les 5 ou 6 cours du matin</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
+              <span class="type">Ski</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 12 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Semaines du 15 et du 22 février 2027 ouvertes à la réservation · rien de publié pour avril 2027</p>
+            <p class="tags"><span class="tag">ski alpin</span></p>
+            <p class="detail">2 h par matin, 10h-12h · du dimanche ou lundi au vendredi · médaille incluse, forfait remontées non compris</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://www.esf-saintjeandaulps.com/fr/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        
       </article>
 
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="6" data-age-max="13"
-        data-min="39" data-prix=""
-        data-jours="mercredi,samedi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">⚽</span>Étoile Sportive Douvaine-Loisin</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Douvaine</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>39 min · 32,7 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 9h-10h30 (entraînement U7) · samedi 10h-12h (plateaux)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 13 ans</span></p>
-        <div class="prix vide">Prix non publié</div>
-        <p class="detail">Licence payée en ligne à la demande, montant non publié.</p>
-        <a class="lien" href="https://esdouvaine-loisin.fr/inscription-foot-a-douvaine-licence-stage/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min=""
+        data-age-max="" data-min="44" data-prix="130"
+        data-jours="1,5" data-sem="hiver:1,2"
+        data-recherche="esf bellevaux — hirmentaz bellevaux ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⛷</span>ESF Bellevaux — Hirmentaz</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Bellevaux</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>44 min · 35,4 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span></p>
+            <div class="prix">à partir de 130 € les 6 cours du matin</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
+              <span class="type">Ski</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Cours collectifs pendant les vacances de Noël et de février · pas de cours annoncés au printemps</p>
+            <p class="tags"><span class="tag">ski alpin</span></p>
+            <p class="detail">10h-12h · groupes par niveau, débutant à compétition · forfait remontées non compris · âge minimum non précisé sur le site</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://www.esf-bellevaux.com/fr/hirmentaz/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        
       </article>
 
-      <article class="carte" style="--c:#EF476F"
-        data-types="sport"
-        data-age-min="7" data-age-max="17"
-        data-min="41" data-prix=""
-        data-jours="samedi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
-          <span class="type">Sport</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🤾</span>Handball Club Bons-en-Chablais</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Bons-en-Chablais</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>41 min · 32,8 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>samedi (planning jeunes)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 7 à 17 ans</span></p>
-        <div class="prix vide">Prix non publié</div>
-        <p class="detail">Jours lus sur le planning 2025-2026 affiché en image ; le tarif publié date de 2023, il n&#x27;est donc pas repris.</p>
-        <a class="lien" href="https://handball-club-bons-en-chablais.com/inscription-2023-2024" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
-      </article>
-
-      <article class="carte" style="--c:#FFB703"
-        data-types="arts"
-        data-age-min="8" data-age-max="11"
-        data-min="41" data-prix="360"
-        data-jours="mercredi">
-        <div class="carte-tete">
-          <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
-          <span class="type">Créatif</span>
-        </div>
-        <h3><span class="lg" aria-hidden="true">🎭</span>École municipale de musique, théâtre et danse de Bons-en-Chablais — théâtre</h3>
-        <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Bons-en-Chablais</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>41 min · 32,8 km de Lugrin</span></p>
-        <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <b>mercredi 10h-11h (CE2 à CM2)</b></p>
-        <p class="faits"><span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 8 à 11 ans</span></p>
-        <div class="prix">360 € l&#x27;année hors commune (389 € pour un quotient familial élevé)</div>
-        <p class="detail">Tarif lu dans la grille 2026-2027, colonne hors commune.</p>
-        <a class="lien" href="https://bons-en-chablais.fr/education-culture-et-sports/culture/ecole-municipale-de-musique-theatre-et-danse/inscription-a-lemmtd/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        <p class="cta-note">Vérifié le 2026-12-09</p>
+      <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min=""
+        data-age-max="" data-min="44" data-prix=""
+        data-jours="1,5" data-sem="hiver:1 printemps:1"
+        data-recherche="centre de loisirs familles rurales — bellevaux bellevaux ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🏕</span>Centre de loisirs Familles Rurales — Bellevaux</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Bellevaux</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>44 min · 35,4 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">26 à 41 € la journée selon quotient et commune, repas et goûter inclus</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
+              <span class="type">Tout mélangé</span>
+              <span class="cat" style="--cc:#2A9D8F">Accueil de loisirs</span>
+            </header>
+            <p class="faits">
+              
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Première semaine de chaque période seulement : 15-19 février et 12-16 avril 2027</p>
+            <p class="tags"><span class="tag">grand jeu</span><span class="tag">activités manuelles</span><span class="tag">sorties</span></p>
+            <p class="detail">7h30-18h · à la journée ou forfait 5 jours · adhésion 27 €/an · âge non précisé sur le site · communes partenaires : Bellevaux, Lullin, Vailly, Reyvroz, Habère-Poche</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://afr.centredebellevaux.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Portail familles de l&#x27;AFR Bellevaux</p>
       </article></div>
-  <p class="vide-msg" id="vide" hidden>Rien pour ces critères.<br>Élargis la route, l'âge ou le jour.</p>
+  <p class="vide-msg" id="vide" hidden>Rien pour ces critères.<br>Élargis la distance, l'âge ou le budget.</p>
 </main>
 
 <footer>
-  <p><strong>Comment c'est fait.</strong> Chaque cours vient d'une page publiée par la structure elle-même,
-  avec le lien et la date de vérification. Aucun horaire estimé, aucun tarif inventé : ce qui n'est pas publié
-  s'écrit « non publié ». Les temps de trajet sont des temps de route en voiture depuis Lugrin.</p>
-  <p>Page construite le 2026-12-09 par <code>source/construire_cours.py</code> depuis <code>donnees/cours.json</code>.</p>
+  <p><strong>Comment c'est fait.</strong> Chaque fiche vient d'une page publiée par la structure elle-même,
+  avec le lien et la date de vérification. Aucun prix estimé, aucune date inventée : ce qui n'est pas publié
+  s'écrit « pas publié ». Les temps de trajet sont des temps de route en voiture depuis Lugrin.</p>
+  <p>Hors périmètre, juste au-delà : Châtel (50 min) · Cranves-Sales (53 min) · Annemasse (60 min).</p>
+  <p>Vacances A (académie de Grenoble, Thonon-les-Bains) : hiver 15 → 28 février 2027, printemps 12 → 25 avril 2027.</p>
+  <p>Page construite le 2026-12-09 par <code>source/construire.py</code> depuis <code>donnees/fiches.json</code>.</p>
 </footer>
 <section class="qs" id="qs" role="dialog" aria-modal="false" aria-labelledby="qs-t" hidden></section>
 
 <script>
 
-/* ── Filtres et questionnaire des cours de la semaine.
-   Les quatre questions posent les filtres réels de la barre (#age, #dist, #budget, chips #activites,
-   #jours) puis appellent dessiner() : aucun filtre parallèle. Tout est local. ── */
+/* ── Filtres et questionnaire d'arrivée (même mécanique que sailingmore.fr/stages.html).
+   Les quatre questions posent les filtres réels de la barre (#age, #dist, #prix, chips #quand,
+   #activites, #duree) puis appellent filtre() : aucun filtre parallèle. Tout est local. ── */
 const cartes = [...document.querySelectorAll('.carte')];
-const age = document.getElementById('age'), dist = document.getElementById('dist'), budget = document.getElementById('budget');
-const RAYON = +dist.max, BMAX = +budget.max;
-const S = { age: 8, dist: RAYON, budget: BMAX, type: '', jour: '' };
-const QK = 'ape_cours_v1';
-let QN = 0, QVU = false, QFOC = null, QRET = false, QREP = false;
+const age = document.getElementById('age'), dist = document.getElementById('dist'), prix = document.getElementById('prix');
+const RAYON = +dist.max;
+const S = { age: 10, dist: RAYON, prix: 300, type: '', jours: null, p: '', s: 0 };
+const QK = 'ptv_questions_v1';
+let QN = 0, QVU = false, QFOC = null, QRET = false;
+/* QREP : vrai seulement quand le visiteur a repondu lui-meme. Le questionnaire n'arrive
+   jamais rempli d'avance (Nicolas, 07/12/2026) : aucun bouton enfonce tant qu'il n'a rien
+   choisi, meme si la liste, elle, part des reglages par defaut de la barre. */
+let QREP = false;
+const REP = { age: false, quand: false, type: false, dist: false };
 
 const $ = id => document.getElementById(id);
+const semLue = el => el.dataset.sem.split(' ').filter(Boolean).map(x => x.split(':'));
 
 function match(el, s) {
   const mn = +el.dataset.ageMin || 0, mx = +el.dataset.ageMax || 0;
   const okAge = (!mn || s.age >= mn) && (!mx || s.age <= mx);
   const okDist = (+el.dataset.min) <= s.dist;
   const pv = el.dataset.prix === '' ? null : +el.dataset.prix;
-  /* Un prix non publié n'écarte pas la fiche : on ne sait pas, on ne tranche pas. */
-  const okBudget = s.budget >= BMAX || pv === null || pv <= s.budget;
+  const okPrix = s.prix >= 300 || pv === null || pv <= s.prix;
   const okType = !s.type || el.dataset.types.split(' ').includes(s.type);
-  const js = el.dataset.jours.split(',').filter(Boolean);
-  const okJour = !s.jour || js.includes(s.jour);
-  return okAge && okDist && okBudget && okType && okJour;
+  const j = el.dataset.jours.split(',').filter(Boolean).map(Number);
+  const okJours = !s.jours || (s.jours === 5 ? j.some(x => x >= 5) : j.some(x => x >= 1 && x <= 4));
+  let okSem = true;
+  if (s.p) {
+    /* Une fiche sans détail de semaines est ouverte sur toutes les vacances : on ne l'écarte pas,
+       sinon une seule case cochée viderait la liste. */
+    const l = semLue(el);
+    const t = l.find(([k]) => k === s.p);
+    okSem = l.length === 0 || (!!t && t[1].split(',').includes(String(s.s)));
+  }
+  return okAge && okDist && okPrix && okType && okJours && okSem;
 }
 
 const libType = () => {
   const b = document.querySelector('#activites .chip[aria-pressed="true"]');
   return b && b.dataset.type ? b.textContent.trim().replace(/\s+/g, ' ') : 'toute activité';
 };
-const libJour = () => {
-  const b = document.querySelector('#jours .chip[aria-pressed="true"]');
-  return b && b.dataset.jour ? b.dataset.jour : 'tous les jours';
+const libQuand = () => {
+  const b = document.querySelector('#quand .chip[aria-pressed="true"]');
+  return b && b.dataset.p ? b.dataset.lib : 'toutes les vacances';
 };
+const libJours = () => S.jours === 1 ? '1 journée' : S.jours === 5 ? '5 jours et +' : S.jours ? '2 à 4 jours' : '';
 
 function dessiner() {
-  age.value = S.age; dist.value = S.dist; budget.value = S.budget;
+  age.value = S.age; dist.value = S.dist; prix.value = S.prix;
   document.querySelectorAll('#activites .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === S.type)));
-  document.querySelectorAll('#jours .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jour === S.jour)));
+  document.querySelectorAll('#quand .chip').forEach(b =>
+    b.setAttribute('aria-pressed', String(S.p ? (b.dataset.p === S.p && +b.dataset.s === S.s) : b.dataset.p === '')));
+  document.querySelectorAll('#duree .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.jours === S.jours)));
   $('age-out').textContent = S.age + ' ans';
   $('dist-out').textContent = S.dist + ' min';
-  $('budget-out').textContent = S.budget >= BMAX ? 'peu importe' : '≤ ' + S.budget + ' €/an';
-  $('resume').textContent = [S.age + ' ans', S.jour ? libJour() : '', S.type ? libType() : '',
-    S.dist + ' min', S.budget < BMAX ? '≤ ' + S.budget + ' €' : ''].filter(Boolean).join(' · ');
+  $('prix-out').textContent = S.prix >= 300 ? 'peu importe' : '≤ ' + S.prix + ' €';
+  $('resume').textContent = [S.age + ' ans', S.dist + ' min', S.prix < 300 ? '≤ ' + S.prix + ' €' : '',
+    S.type ? libType() : '', libJours(), S.p ? libQuand() : ''].filter(Boolean).join(' · ');
   let n = 0;
-  cartes.forEach(el => { const ok = match(el, S); el.hidden = !ok; if (ok) n++; });
-  $('compte').textContent = n + ' / ' + cartes.length + ' cours';
+  cartes.forEach(el => {
+    const ok = match(el, S); el.hidden = !ok; if (ok) n++;
+    /* Sur une fiche, on ne montre que la semaine choisie — pas tout le calendrier. */
+    el.querySelectorAll('.dates .q').forEach(sp => {
+      const ns = (sp.dataset.s || '').split(','), w = (sp.dataset.d || '').split('|');
+      const i = ns.indexOf(String(S.s));
+      const sel = !!S.p && sp.dataset.p === S.p && i >= 0;
+      sp.hidden = !!S.p && !sel;
+      if (sel && w[i]) sp.innerHTML = '<b>' + sp.dataset.n + '</b> ' + w[i];
+      else sp.innerHTML = '<b>' + sp.dataset.n + '</b> ' + sp.dataset.resume;
+    });
+  });
+  $('compte').textContent = n + ' / ' + cartes.length + ' fiches';
   $('vide').hidden = n > 0;
   return n;
 }
 
+/* Ce que compte chaque réponse : sur toutes les fiches, pour que les nombres restent stables. */
 const compteAge = a => cartes.filter(el => match(el, Object.assign({}, S, { age: a }))).length;
+const compteQuand = (p, s) => cartes.filter(el => match(el, Object.assign({}, S, { p, s }))).length;
 const compteType = t => cartes.filter(el => match(el, Object.assign({}, S, { type: t }))).length;
-const compteJour = j => cartes.filter(el => match(el, Object.assign({}, S, { jour: j }))).length;
 const compteDist = d => cartes.filter(el => match(el, Object.assign({}, S, { dist: d }))).length;
-const nb = n => n === 1 ? '1 cours' : n + ' cours';
+const nb = n => n === 1 ? '1 fiche' : n + ' fiches';
 
 function bouton(a, v, label, n, presse) {
   return '<button type="button" class="qs-b" data-a="' + a + '" data-v="' + String(v).replace(/"/g, '&quot;') +
@@ -888,16 +903,20 @@ function corps() {
   let h = '';
   if (QN === 0) {
     h += '<h2 id="qs-t" tabindex="-1">Quel âge a l\'enfant ?</h2><div class="qs-grille">';
-    for (let a = 3; a <= 14; a++) h += bouton('age', a, a + ' ans', compteAge(a), QREP && S.age === a);
+    for (let a = 3; a <= 17; a++) h += bouton('age', a, a + ' ans', compteAge(a), QREP && S.age === a);
     h += '</div>';
   } else if (QN === 1) {
-    h += '<h2 id="qs-t" tabindex="-1">Quel jour ?</h2>';
-    h += bouton('jour', '', 'Peu importe', compteJour(''), QREP && !S.jour);
-    h += bouton('jour', 'mercredi', 'Le mercredi', compteJour('mercredi'), QREP && S.jour === 'mercredi');
-    h += bouton('jour', 'samedi', 'Le samedi', compteJour('samedi'), QREP && S.jour === 'samedi');
-    h += bouton('jour', 'soir', 'En soirée, après l\'école', compteJour('soir'), QREP && S.jour === 'soir');
+    h += '<h2 id="qs-t" tabindex="-1">Quand ?</h2>';
+    document.querySelectorAll('#quand .chip').forEach(b => {
+      const p = b.dataset.p, s = +b.dataset.s;
+      if (!p) return;
+      const lab = b.dataset.lib + ' <small>' + (b.querySelector('small') ? b.querySelector('small').textContent : '') + '</small>';
+      h += bouton('quand', p + '|' + s, lab, compteQuand(p, s), QREP && S.p === p && S.s === s);
+    });
+    h += '<p class="qs-note">Les fiches sans détail de semaines restent affichées : la plupart des centres ouvrent à chaque période.</p>';
   } else if (QN === 2) {
     h += '<h2 id="qs-t" tabindex="-1">Quelle activité ?</h2>';
+    /* « Peu importe » en tête, bouton comme les autres (demande de Nicolas, 06/12/2026). */
     h += bouton('type', '', 'Peu importe', compteType(''), QREP && !S.type);
     document.querySelectorAll('#activites .chip').forEach(b => {
       const t = b.dataset.type; if (!t) return;
@@ -908,16 +927,17 @@ function corps() {
     [10, 20, 30, RAYON].forEach(d => h += bouton('dist', d, d + ' minutes de route', compteDist(d), QREP && S.dist === d));
   } else {
     h += '<h2 id="qs-t" tabindex="-1">Voilà ce qu\'on a</h2><ul class="qs-rec">';
-    [['Âge', 0, S.age + ' ans'], ['Jour', 1, S.jour ? libJour() : 'tous les jours'],
+    [['Âge', 0, S.age + ' ans'], ['Quand', 1, S.p ? libQuand() : 'toutes les vacances'],
      ['Activité', 2, S.type ? libType() : 'toute activité'], ['Route', 3, S.dist + ' min']]
       .forEach(([t, i, v]) => h += '<li><span><b>' + t + '</b><br>' + v +
         '</span><button type="button" class="qs-m" data-a="modif" data-v="' + i + '" aria-label="Changer ' + t +
         '">changer</button></li>');
     h += '</ul>';
   }
-  if (QN < 4 && QN !== 1 && QN !== 2) h += '<button type="button" class="qs-b qs-l2" data-a="peu">Peu importe</button>';
-  if (QN < 4) h += '<button type="button" class="qs-b qs-p" data-a="suivant">Passer</button>';
-  else h += '<button type="button" class="qs-b qs-p" data-a="fin">Voir les cours</button>';
+  /* L'activité a son « Peu importe » en tête : pas de doublon en bas. */
+  if (QN < 4 && QN !== 2) h += '<button type="button" class="qs-b qs-l2" data-a="peu">Peu importe</button>';
+  if (QN < 4) h += '<button type="button" class="qs-b qs-p qs-pas" data-a="suivant">Passer</button>';
+  else h += '<button type="button" class="qs-b qs-p" data-a="fin">Voir les activités</button>';
   return h;
 }
 
@@ -926,10 +946,8 @@ function rendre(garder) {
   P.innerHTML = '<div class="qs-tete"><button type="button" class="qs-ret" data-a="retour" aria-label="Question précédente"' +
     (QN ? '' : ' hidden') + '>\u2190</button><p class="qs-et">' + (QN < 4 ? 'Question ' + (QN + 1) + ' sur 4' : 'Récapitulatif') +
     '</p><button type="button" class="qs-x" data-a="fermer" aria-label="Fermer">✕</button></div>' +
-    '<div class="qs-c">' + corps() + '</div><p class="qs-r">' + (function(){
-      const n = cartes.filter(el => match(el, S)).length;
-      return n === 0 ? 'Aucun cours pour ces quatre critères — élargis la route ou l\'âge.'
-                     : nb(n) + (n === 1 ? ' correspond' : ' correspondent') + ' à tout ça'; })() + '</p>';
+    '<div class="qs-c">' + corps() + '</div><p class="qs-r">' + (function(){ const n = cartes.filter(el => match(el, S)).length;
+    return n === 0 ? 'Aucune fiche pour ces quatre critères — élargis la route ou l\'âge.' : nb(n) + (n === 1 ? ' correspond' : ' correspondent') + ' à tout ça'; })() + '</p>';
   const f = garder ? P.querySelector(garder) : $('qs-t');
   if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -946,7 +964,10 @@ function fermer() {
   if (!f || f === document.body || !document.body.contains(f)) f = $('q-rouvrir');
   if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
 }
-function garder() { try { localStorage.setItem(QK, JSON.stringify({ v: 1, exp: Date.now() + 365 * 864e5, rep: S })); } catch (e) {} }
+
+function garder() {
+  try { localStorage.setItem(QK, JSON.stringify({ v: 1, exp: Date.now() + 365 * 864e5, rep: S })); } catch (e) {}
+}
 function relire() {
   try {
     const o = JSON.parse(localStorage.getItem(QK) || 'null');
@@ -960,13 +981,19 @@ function clic(ev) {
   const a = b.dataset.a, v = b.dataset.v || '';
   ev.preventDefault();
   if (a === 'fermer') { fermer(); return; }
-  if (a === 'retour') { if (QN > 0) { QN--; dessiner(); rendre(); } else { fermer(); } return; }
-  if (a === 'age') { S.age = +v; QREP = true; }
-  else if (a === 'jour') { S.jour = v; QREP = true; }
-  else if (a === 'type') { S.type = v; QREP = true; }
-  else if (a === 'dist') { S.dist = +v; QREP = true; }
+  if (a === 'retour') {
+    if (QN > 0) { QN--; dessiner(); rendre(); } else { fermer(); }
+    return;
+  }
+  if (a === 'age') { S.age = +v; QREP = true; REP.age = true; }
+  else if (a === 'quand') { const [p, s] = v.split('|'); S.p = p; S.s = +s; QREP = true; REP.quand = true; }
+  else if (a === 'type') { S.type = v; QREP = true; REP.type = true; }
+  else if (a === 'dist') { S.dist = +v; QREP = true; REP.dist = true; }
   else if (a === 'peu') {
-    if (QN === 0) S.age = 8; else if (QN === 1) S.jour = ''; else if (QN === 2) S.type = ''; else if (QN === 3) S.dist = RAYON;
+    if (QN === 0) { S.age = 10; REP.age = true; }
+    else if (QN === 1) { S.p = ''; S.s = 0; REP.quand = true; }
+    else if (QN === 2) { S.type = ''; REP.type = true; }
+    else if (QN === 3) { S.dist = RAYON; REP.dist = true; }
     QREP = true;
   }
   else if (a === 'modif') { QN = +v; QRET = true; dessiner(); rendre(); return; }
@@ -977,23 +1004,29 @@ function clic(ev) {
   rendre();
 }
 
+/* La barre garde la main : chaque changement y met S à jour puis redessine. */
 age.oninput = () => { S.age = +age.value; dessiner(); };
 dist.oninput = () => { S.dist = +dist.value; dessiner(); };
-budget.oninput = () => { S.budget = +budget.value; dessiner(); };
+prix.oninput = () => { S.prix = +prix.value; dessiner(); };
 document.querySelectorAll('#activites .chip').forEach(b => b.onclick = () => { S.type = b.dataset.type; dessiner(); });
-document.querySelectorAll('#jours .chip').forEach(b => b.onclick = () => { S.jour = b.dataset.jour; dessiner(); });
-$('reinit').onclick = () => {
-  Object.assign(S, { age: 8, dist: RAYON, budget: BMAX, type: '', jour: '' });
-  QREP = false; dessiner();
-};
+document.querySelectorAll('#quand .chip').forEach(b => b.onclick = () => {
+  S.p = b.dataset.p; S.s = b.dataset.p ? +b.dataset.s : 0; dessiner();
+});
+document.querySelectorAll('#duree .chip').forEach(b => b.onclick = () => {
+  S.jours = S.jours === +b.dataset.jours ? null : +b.dataset.jours; dessiner();
+});
+$('reinit').onclick = () => { Object.assign(S, { age: 10, dist: RAYON, prix: 300, type: '', jours: null, p: '', s: 0 });
+  /* Remise a zero = plus aucune reponse : le questionnaire repart vierge lui aussi. */
+  QREP = false; REP.age = REP.quand = REP.type = REP.dist = false; dessiner(); };
 
 $('qs').addEventListener('click', clic);
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('qs').hidden) { ev.preventDefault(); fermer(); } });
 $('q-rouvrir').onclick = () => ouvrir(0);
 
 const memo = relire();
-if (memo) { Object.assign(S, memo); QREP = true; }
+if (memo) { Object.assign(S, memo); QREP = true; REP.age = REP.quand = REP.type = REP.dist = true; }
 dessiner();
+/* Première visite : le questionnaire s'ouvre, comme sur sailingmore.fr. Il ne se rouvre plus ensuite. */
 if (!memo && !QVU) setTimeout(() => ouvrir(0), 350);
 
 </script>
