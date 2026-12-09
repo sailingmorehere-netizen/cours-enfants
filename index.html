@@ -21,19 +21,24 @@
   .bandeau{padding:26px 18px 14px;text-align:center;background:
     radial-gradient(circle at 12% 20%,#FFE6A7 0 52px,transparent 53px),
     radial-gradient(circle at 88% 14%,#BFE7F2 0 38px,transparent 39px),
-    radial-gradient(circle at 76% 96%,#FFD3DE 0 44px,transparent 45px),var(--creme)}
+    radial-gradient(circle at 96% 60%,#FFD3DE 0 42px,transparent 43px),var(--creme)}
   .marque{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(34px,9vw,56px);line-height:1;
     margin:0;letter-spacing:-.5px}
   .marque span{color:var(--corail)}
   .accroche{max-width:42ch;margin:8px auto 0;color:var(--doux);font-size:17px}
-  .onglets{display:flex;gap:6px;max-width:430px;margin:16px auto 0;background:#fff;
-    border:2px solid var(--bord);border-radius:999px;padding:5px;box-shadow:0 3px 0 #EFE1C6}
-  .onglets a{flex:1 1 0;min-width:0;text-align:center;text-decoration:none;font-family:"Baloo 2",sans-serif;
-    font-weight:800;font-size:15px;line-height:1.15;padding:9px 6px;border-radius:999px;color:var(--doux)}
-  .onglets a.actif{background:var(--soleil);color:#3B2900;box-shadow:inset 0 -2px 0 #D99A00}
-  .onglets a:not(.actif):hover{color:var(--encre)}
+  .onglets{display:flex;gap:8px;max-width:520px;margin:18px auto 0;background:#fff;
+    border:2px solid var(--bord);border-radius:20px;padding:6px;box-shadow:0 3px 0 #EFE1C6}
+  .onglets a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:1px;min-height:58px;text-decoration:none;padding:8px 6px;border-radius:14px;color:var(--encre);
+    background:#FFFCF5;border:2px solid #EFE4CE}
+  .onglets .gros{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;line-height:1.05;letter-spacing:-.2px}
+  .onglets .petit{font-size:12.5px;font-weight:700;color:var(--doux);line-height:1.1;text-align:center}
+  .onglets a.actif{background:var(--soleil);border-color:#E0A200;box-shadow:0 2px 0 #C98F00}
+  .onglets a.actif .gros{color:#3B2900}
+  .onglets a.actif .petit{color:#5C4300}
+  .onglets a:not(.actif):hover{border-color:var(--ciel)}
   .onglets a:focus-visible{outline:3px solid var(--ciel);outline-offset:2px}
-  @media(max-width:370px){.onglets a{font-size:13px;padding:8px 4px}}
+  @media(max-width:380px){.onglets .gros{font-size:18px}.onglets .petit{font-size:11.5px}}
   details.filtres{max-width:1000px;margin:0 auto;padding:0 14px 4px;position:sticky;top:6px;z-index:9}
   details.filtres > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
     background:#fff;border:2px solid var(--bord);border-radius:16px;padding:8px 12px;font-weight:800;
@@ -159,15 +164,15 @@
 <body>
 <div class="bandeau">
   <h1 class="marque">Activités pour <span>Enfants</span></h1>
-  <p class="accroche">Où mettre les enfants pendant les vacances, à 45 minutes de route de Lugrin</p>
-  <nav class="onglets" aria-label="Choisir une section"><a href="index.html" class="actif" aria-current="page">Stages de vacances</a><a href="cours.html">Cours hebdomadaires</a></nav>
+  <p class="accroche">Où mettre les enfants pendant les vacances, de Lugrin à toute la Haute-Savoie</p>
+  <nav class="onglets" aria-label="Choisir une section"><a href="index.html" class="actif" aria-current="page"><span class="gros">Stages</span><span class="petit">pendant les vacances</span></a><a href="cours.html"><span class="gros">Cours</span><span class="petit">chaque semaine</span></a></nav>
 </div>
 
 <details class="filtres" id="q">
   <summary><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
     <span class="resume" id="resume">10 ans · 45 min</span>
     <span class="modif">Filtrer</span>
-    <span class="compte" id="compte">18 fiches</span>
+    <span class="compte" id="compte">19 fiches</span>
   </summary>
   <div class="panneau">
     <div class="trois">
@@ -177,7 +182,7 @@
       </div>
       <div class="champ">
         <label for="dist">Route <output id="dist-out">45 min</output></label>
-        <input type="range" id="dist" min="5" max="45" value="45" step="5">
+        <input type="range" id="dist" min="5" max="150" value="45" step="5">
       </div>
       <div class="champ">
         <label for="prix">Budget <output id="prix-out">peu importe</output></label>
@@ -214,8 +219,8 @@
 <main>
   <p class="qs-ouvre-ligne"><button type="button" class="qs-ouvre" id="q-rouvrir">4 questions pour trouver l'activité</button></p>
   <div class="encadre">
-    <strong>Où on en est.</strong> 18 fiches vérifiées sur 9 communes dans les
-    45 minutes autour de Lugrin. Les structures publient l'existence de leurs accueils,
+    <strong>Où on en est.</strong> 19 fiches vérifiées sur 10 communes dans les
+    jusqu'à 150 minutes de route autour de Lugrin. Les structures publient l'existence de leurs accueils,
     rarement les dates, presque jamais les prix : 8 fiches ont un prix aujourd'hui. Les fiches 2027 arrivent au fur et à mesure des publications.
   </div>
   <div class="grille" id="grille">
@@ -793,6 +798,38 @@
         </details>
         <a class="lien" href="https://afr.centredebellevaux.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Portail familles de l&#x27;AFR Bellevaux</p>
+      </article>
+
+      <article class="carte" style="--c:#2A9D8F" data-types="nature multi" data-age-min="4"
+        data-age-max="14" data-min="50" data-prix=""
+        data-jours="1,5" data-sem="hiver:1,2 printemps:1,2"
+        data-recherche="club des petits montagnards châtel ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⛵</span>Club des Petits Montagnards</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Châtel</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>50 min · 40,8 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span><span class="q" data-p="printemps" data-n="Printemps" data-s="1,2" data-d="12 → 18 avr.|19 → 25 avr." data-resume="12 → 25 avr."><b>Printemps</b> 12 → 25 avr.</span></p>
+            
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 6 12h4l-3 5h10l-3-5h4z"/><path d="M12 17v3.5"/></svg></span>
+              <span class="type">Plein air</span>
+              <span class="cat" style="--cc:#2A9D8F">Accueil de loisirs</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 14 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            <p class="detail">Accueil annoncé pendant les vacances scolaires ; dates jour par jour pas publiées</p>
+            <p class="tags"><span class="tag">jeux</span><span class="tag">sorties</span><span class="tag">pique-nique hebdo</span><span class="tag">mini-camps voile et vélo (été)</span><span class="tag">repas faits sur place</span></p>
+            <p class="detail">Tarif au quotient familial, repas et goûter compris</p>
+            
+          </div>
+        </details>
+        <a class="lien" href="https://mairie-chatel.com/IMG/pdf/dossier_inscription_-_enfance_2025.pdf" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <p class="cta-note">Dossier à renvoyer à enfance@mairiedechatel.fr</p>
       </article></div>
   <p class="vide-msg" id="vide" hidden>Rien pour ces critères.<br>Élargis la distance, l'âge ou le budget.</p>
 </main>
@@ -801,7 +838,7 @@
   <p><strong>Comment c'est fait.</strong> Chaque fiche vient d'une page publiée par la structure elle-même,
   avec le lien et la date de vérification. Aucun prix estimé, aucune date inventée : ce qui n'est pas publié
   s'écrit « pas publié ». Les temps de trajet sont des temps de route en voiture depuis Lugrin.</p>
-  <p>Hors périmètre, juste au-delà : Châtel (50 min) · Cranves-Sales (53 min) · Annemasse (60 min).</p>
+  
   <p>Vacances A (académie de Grenoble, Thonon-les-Bains) : hiver 15 → 28 février 2027, printemps 12 → 25 avril 2027.</p>
   <p>Page construite le 2026-12-09 par <code>source/construire.py</code> depuis <code>donnees/fiches.json</code>.</p>
 </footer>
@@ -814,8 +851,8 @@
    #activites, #duree) puis appellent filtre() : aucun filtre parallèle. Tout est local. ── */
 const cartes = [...document.querySelectorAll('.carte')];
 const age = document.getElementById('age'), dist = document.getElementById('dist'), prix = document.getElementById('prix');
-const RAYON = +dist.max;
-const S = { age: 10, dist: RAYON, prix: 300, type: '', jours: null, p: '', s: 0 };
+const RAYON = +dist.max, DEF = +dist.value;
+const S = { age: 10, dist: DEF, prix: 300, type: '', jours: null, p: '', s: 0 };
 const QK = 'ptv_questions_v1';
 let QN = 0, QVU = false, QFOC = null, QRET = false;
 /* QREP : vrai seulement quand le visiteur a repondu lui-meme. Le questionnaire n'arrive
@@ -924,7 +961,7 @@ function corps() {
     });
   } else if (QN === 3) {
     h += '<h2 id="qs-t" tabindex="-1">Jusqu\'où rouler ?</h2>';
-    [10, 20, 30, RAYON].forEach(d => h += bouton('dist', d, d + ' minutes de route', compteDist(d), QREP && S.dist === d));
+    [10, 30, 60, RAYON].forEach(d => h += bouton('dist', d, d + ' minutes de route', compteDist(d), QREP && S.dist === d));
   } else {
     h += '<h2 id="qs-t" tabindex="-1">Voilà ce qu\'on a</h2><ul class="qs-rec">';
     [['Âge', 0, S.age + ' ans'], ['Quand', 1, S.p ? libQuand() : 'toutes les vacances'],
@@ -993,7 +1030,7 @@ function clic(ev) {
     if (QN === 0) { S.age = 10; REP.age = true; }
     else if (QN === 1) { S.p = ''; S.s = 0; REP.quand = true; }
     else if (QN === 2) { S.type = ''; REP.type = true; }
-    else if (QN === 3) { S.dist = RAYON; REP.dist = true; }
+    else if (QN === 3) { S.dist = DEF; REP.dist = true; }
     QREP = true;
   }
   else if (a === 'modif') { QN = +v; QRET = true; dessiner(); rendre(); return; }
@@ -1015,7 +1052,7 @@ document.querySelectorAll('#quand .chip').forEach(b => b.onclick = () => {
 document.querySelectorAll('#duree .chip').forEach(b => b.onclick = () => {
   S.jours = S.jours === +b.dataset.jours ? null : +b.dataset.jours; dessiner();
 });
-$('reinit').onclick = () => { Object.assign(S, { age: 10, dist: RAYON, prix: 300, type: '', jours: null, p: '', s: 0 });
+$('reinit').onclick = () => { Object.assign(S, { age: 10, dist: DEF, prix: 300, type: '', jours: null, p: '', s: 0 });
   /* Remise a zero = plus aucune reponse : le questionnaire repart vierge lui aussi. */
   QREP = false; REP.age = REP.quand = REP.type = REP.dist = false; dessiner(); };
 
