@@ -83,17 +83,18 @@
   .carte h3 .lg{margin-right:7px;font-size:1.05em;vertical-align:-2px}
   .faits{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 6px;font-size:15px}
   .faits span,.dates{display:inline-flex;align-items:center;gap:5px}
-  .dates{margin:4px 0;font-size:15px;font-weight:700}
+  .dates{margin:4px 0;font-size:15px;font-weight:700;flex-wrap:wrap}
+  .dates .q{display:inline-block;white-space:nowrap;margin-right:10px}
   .prix{align-self:flex-start;margin:10px 0 4px;padding:7px 13px;border-radius:14px;background:#EAF7F4;
     color:#14655B;font-weight:900;font-size:16px}
   .prix.vide{background:#F4F1EA;color:var(--doux);font-weight:700}   .bloc summary{list-style:none;cursor:pointer;display:flex;flex-direction:column}   .bloc summary::-webkit-details-marker,.bloc summary::marker{display:none;content:""}   .bloc summary:focus-visible{outline:3px solid #2A9D8F;outline-offset:5px;border-radius:14px}   .plis{margin-top:10px;font-size:13.5px;font-weight:800;color:var(--doux);display:inline-flex;align-items:center;gap:7px}   .chev{width:9px;height:9px;border-right:2.5px solid #2A9D8F;border-bottom:2.5px solid #2A9D8F;transform:rotate(45deg);margin-top:-3px;transition:transform .15s}   .bloc[open] .chev{transform:rotate(-135deg);margin-top:3px}   .bloc .corps{margin-top:10px;padding-top:10px;border-top:2px dotted #EFE1C6}
   .detail,.statut,.verif{margin:4px 0 0;font-size:13px;color:var(--doux)}
-  .lien{margin-top:14px;padding:13px 16px;border-radius:16px;background:var(--ciel);color:#fff;
+  .lien{margin-top:auto;padding:13px 16px;border-radius:16px;background:var(--ciel);color:#fff;
     text-decoration:none;font-weight:900;font-size:16.5px;justify-content:center;
     display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #0C6A8B}
   .lien:active{transform:translateY(2px);box-shadow:0 2px 0 #0C6A8B}
   .lien:focus-visible{outline:3px solid var(--soleil);outline-offset:3px}
-  .cta-note{margin:2px 0 0;font-size:12.5px;font-weight:700;color:var(--doux)}
+  .cta-note{margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--doux)}
   .semaines{margin:4px 0;font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px}
   .semaines .pas{font-weight:700;color:var(--doux)}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
@@ -174,7 +175,7 @@
   <summary><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
     <span class="resume" id="resume">10 ans · 45 min</span>
     <span class="modif">Filtrer</span>
-    <span class="compte" id="compte">63 fiches</span>
+    <span class="compte" id="compte">77 fiches</span>
   </summary>
   <div class="panneau">
     <div class="trois">
@@ -221,9 +222,9 @@
 <main>
   <p class="qs-ouvre-ligne"><button type="button" class="qs-ouvre" id="q-rouvrir">4 questions pour trouver l'activité</button></p>
   <div class="encadre">
-    <strong>Où on en est.</strong> 63 fiches vérifiées sur 39 communes dans les
+    <strong>Où on en est.</strong> 77 fiches vérifiées sur 41 communes dans les
     jusqu'à 150 minutes de route autour de Lugrin. Les structures publient l'existence de leurs accueils,
-    rarement les dates, presque jamais les prix : 21 fiches ont un prix aujourd'hui. Les fiches 2027 arrivent au fur et à mesure des publications.
+    rarement les dates, presque jamais les prix : 33 fiches ont un prix aujourd'hui. Les fiches 2027 arrivent au fur et à mesure des publications.
   </div>
   <div class="grille" id="grille">
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -254,8 +255,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.ville-publier.fr/portail-famille/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         
+        <a class="lien" href="https://www.ville-publier.fr/portail-famille/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="6"
@@ -286,8 +287,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esfthollon.com/fr/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Sélectionner la semaine puis « Réserver » sur le site de l&#x27;ESF.</p>
+        <a class="lien" href="https://www.esfthollon.com/fr/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -318,8 +319,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.espace-citoyens.net/thonon-les-bains/espace-citoyens/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Inscription en ligne</p>
+        <a class="lien" href="https://www.espace-citoyens.net/thonon-les-bains/espace-citoyens/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="6"
@@ -350,8 +351,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://docs.google.com/forms/d/e/1FAIpQLSezTSuc_CRMearclfkVwqvznOBLnbBAtrhstsa2veysPLT40w/viewform" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Formulaire d&#x27;inscription aux stages Foot Vacances</p>
+        <a class="lien" href="https://docs.google.com/forms/d/e/1FAIpQLSezTSuc_CRMearclfkVwqvznOBLnbBAtrhstsa2veysPLT40w/viewform" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="10"
@@ -382,8 +383,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.judoclubthonon.org/saison-2023-2024/actualites-du-club/inscriptions-20262027-1259383" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Inscriptions 2026-2027 du club</p>
+        <a class="lien" href="https://www.judoclubthonon.org/saison-2023-2024/actualites-du-club/inscriptions-20262027-1259383" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="10"
@@ -414,8 +415,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.helloasso.com/associations/ecole-de-musique-et-de-danse-de-thonon/evenements/stage-comedie-musical" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Inscription en ligne sur HelloAsso</p>
+        <a class="lien" href="https://www.helloasso.com/associations/ecole-de-musique-et-de-danse-de-thonon/evenements/stage-comedie-musical" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="9"
@@ -446,8 +447,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://compagnielesenfantssauvages.com/nos-cours/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         
+        <a class="lien" href="https://compagnielesenfantssauvages.com/nos-cours/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -478,8 +479,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://espacefamille.aiga.fr/11700941" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Inscription en ligne</p>
+        <a class="lien" href="https://espacefamille.aiga.fr/11700941" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="7"
@@ -510,8 +511,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Inscription au secrétariat de la MJC (ancienne poste, Allinges) ; adhésion ponctuelle 7 €.</p>
+        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="4"
@@ -542,8 +543,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Inscription au secrétariat de la MJC.</p>
+        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="6"
@@ -574,8 +575,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Inscription au secrétariat de la MJC.</p>
+        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="4"
@@ -606,8 +607,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Réservation au secrétariat de la MJC.</p>
+        <a class="lien" href="https://mjc-allinges.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="5"
@@ -638,8 +639,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://voileasciez.fr/stages" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://voileasciez.fr/stages" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -670,8 +671,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://fol74.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Portail familles FOL 74</p>
+        <a class="lien" href="https://fol74.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="3"
@@ -702,8 +703,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esf-valleeverte.com/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         
+        <a class="lien" href="https://www.esf-valleeverte.com/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="6"
@@ -734,8 +735,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esf-lachapelle74.com/enfants/cours-ski/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Choisir la semaine puis « Réserver » : paiement en ligne sur le site de l&#x27;ESF.</p>
+        <a class="lien" href="https://www.esf-lachapelle74.com/enfants/cours-ski/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="6"
@@ -766,8 +767,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esf-saintjeandaulps.com/fr/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         
+        <a class="lien" href="https://www.esf-saintjeandaulps.com/fr/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min=""
@@ -798,8 +799,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esf-bellevaux.com/fr/hirmentaz/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         
+        <a class="lien" href="https://www.esf-bellevaux.com/fr/hirmentaz/enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min=""
@@ -830,8 +831,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://afr.centredebellevaux.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Portail familles de l&#x27;AFR Bellevaux</p>
+        <a class="lien" href="https://afr.centredebellevaux.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#2A9D8F" data-types="nature multi" data-age-min="4"
@@ -862,8 +863,40 @@
             
           </div>
         </details>
-        <a class="lien" href="https://mairie-chatel.com/IMG/pdf/dossier_inscription_-_enfance_2025.pdf" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Dossier à renvoyer à enfance@mairiedechatel.fr</p>
+        <a class="lien" href="https://mairie-chatel.com/IMG/pdf/dossier_inscription_-_enfance_2025.pdf" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="5"
+        data-age-max="13" data-min="50" data-prix="92.5"
+        data-jours="1,2,3,4,5" data-sem="hiver:1"
+        data-recherche="esf châtel — cours collectifs option vacances de février (5 après-midis) châtel ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⛷</span>ESF Châtel — cours collectifs option vacances de février (5 après-midis)</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Châtel</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>50 min · 40,8 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span></p>
+            <div class="prix">92,50 € les 5 après-midis (14h15-16h30), médaille incluse ; tarif « option » à -50 % du tarif public.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
+              <span class="type">Ski</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 5 à 13 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">ski alpin, cours collectifs enfants (niveau ourson à étoile d&#x27;or)</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.esf-chatel.com/club-esf/competition-vacances/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -894,8 +927,40 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.espace-citoyens.net/ville-la-grand/espace-citoyens/Activites/IndexActivitesPubliques" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.espace-citoyens.net/ville-la-grand/espace-citoyens/Activites/IndexActivitesPubliques" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="5"
+        data-age-max="12" data-min="59" data-prix=""
+        data-jours="7,1,2,3,4,5" data-sem="hiver:1,2"
+        data-recherche="esf les gets — cours super 8 (vacances de février) les gets ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">⛷</span>ESF Les Gets — Cours Super 8 (vacances de février)</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Les Gets</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>59 min · 50,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span></p>
+            <div class="prix">Tarif Super 8 non affiché en ligne ; grille cours collectifs 2026-27 : 6 cours dès 182 €, stages Team Rider/Compétition 248 €, Slalom 297 €.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
+              <span class="type">Ski</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 5 à 12 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">ski alpin, cours collectifs en mini-groupe (8 élèves max), horaires décalés</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.esf-lesgets.com/enfants/cours-super-8/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -926,8 +991,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.espace-citoyens.net/ambilly/espace-citoyens/Home/AccueilPublic" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.espace-citoyens.net/ambilly/espace-citoyens/Home/AccueilPublic" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="11"
@@ -958,8 +1023,168 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.annemasse.fr/au-quotidien/enfance-jeunesse-famille/jeunesse-etudiants/structures-jeunesse/j5-structure-dinfo-jeunes-et-de-loisirs-jeunes" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.annemasse.fr/au-quotidien/enfance-jeunesse-famille/jeunesse-etudiants/structures-jeunesse/j5-structure-dinfo-jeunes-et-de-loisirs-jeunes" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="6"
+        data-age-max="8" data-min="60" data-prix="44.8"
+        data-jours="1,2" data-sem="hiver:1"
+        data-recherche="école des beaux-arts du genevois — stage « mobile kawaï » annemasse ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎨</span>École des Beaux-Arts du Genevois — stage « Mobile kawaï »</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annemasse</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>60 min · 51,0 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span></p>
+            <div class="prix">44,80 € tarif extérieur ; 19,20 € à 40 € tarif résident selon quotient familial (8 h de stage).</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 8 ans</span>
+              
+            </p>
+            
+            <p class="tags"><span class="tag">arts plastiques : dessin manga kawaï, fabrication d&#x27;un mobile</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://ebag.annemasse-agglo.fr/cours/mobile-kawai/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="7"
+        data-age-max="10" data-min="60" data-prix="67.2"
+        data-jours="1,2,3,4" data-sem="hiver:2"
+        data-recherche="école des beaux-arts du genevois — stage « carnaval ! » (argile et moulage) annemasse ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎨</span>École des Beaux-Arts du Genevois — stage « Carnaval ! » (argile et moulage)</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annemasse</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>60 min · 51,0 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="2" data-d="22 → 28 fév." data-resume="22 → 28 fév."><b>Hiver</b> 22 → 28 fév.</span></p>
+            <div class="prix">67,20 € tarif extérieur ; 28,80 € à 60 € tarif résident selon quotient familial (12 h de stage).</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 7 à 10 ans</span>
+              
+            </p>
+            
+            <p class="tags"><span class="tag">arts plastiques : sculpture en argile, moulage latex, peinture</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://ebag.annemasse-agglo.fr/cours/carnaval/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="5"
+        data-age-max="6" data-min="60" data-prix="84.0"
+        data-jours="1,2,3" data-sem="printemps:1"
+        data-recherche="école des beaux-arts du genevois — stage « portraits &amp; autoportraits fantastiques » annemasse ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎨</span>École des Beaux-Arts du Genevois — stage « Portraits &amp; autoportraits fantastiques »</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annemasse</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>60 min · 51,0 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">84 € tarif extérieur ; 36 € à 75 € tarif résident selon quotient familial (15 h de stage).</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 5 à 6 ans</span>
+              
+            </p>
+            
+            <p class="tags"><span class="tag">dessin et peinture autour du portrait</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://ebag.annemasse-agglo.fr/cours/portraits-et-autoportraits-fantastiques-2/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="9"
+        data-age-max="12" data-min="60" data-prix="134.4"
+        data-jours="2,3,4,5" data-sem="ete:8"
+        data-recherche="école des beaux-arts du genevois — stage « crée ta collection pour la rentrée » annemasse ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎭</span>École des Beaux-Arts du Genevois — stage « Crée ta collection pour la rentrée »</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annemasse</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>60 min · 51,0 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="ete" data-n="Été" data-s="8" data-d="23 → 29 août" data-resume="23 → 29 août"><b>Été</b> 23 → 29 août</span></p>
+            <div class="prix">134,40 € tarif extérieur ; 57,60 € à 120 € tarif résident selon quotient familial (24 h de stage).</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 9 à 12 ans</span>
+              
+            </p>
+            
+            <p class="tags"><span class="tag">design de mode : moodboard, dessin de mode, motifs textiles</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://ebag.annemasse-agglo.fr/cours/cree-ta-collection-pour-la-rentree/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min=""
+        data-age-max="" data-min="60" data-prix="80.0"
+        data-jours="1,2,3,4,5" data-sem="hiver:1,2"
+        data-recherche="annemasse natation — stage savoir-nager (vacances de février) annemasse ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🏊</span>Annemasse Natation — stage Savoir-Nager (vacances de février)</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annemasse</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>60 min · 51,0 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1,2" data-d="15 → 21 fév.|22 → 28 fév." data-resume="15 → 28 fév."><b>Hiver</b> 15 → 28 fév.</span></p>
+            <div class="prix">80 € la semaine (8 séances) pour les enfants licenciés ; 112,60 € pour les non-licenciés (licence FFN 32,60 € incluse).</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
+              <span class="type">Sport</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">natation : apprentissage et aisance aquatique</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.helloasso.com/associations/annemasse-natation/evenements/stage-natation-savoir-nager-du-15-au-19-fevrier-2027-groupe-1" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -990,8 +1215,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.espace-citoyens.net/gaillard/espace-citoyens/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.espace-citoyens.net/gaillard/espace-citoyens/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1022,8 +1247,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.reignier-esery.com/mon-quotidien/enfance-3-11-ans/centre-de-loisirs/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.reignier-esery.com/mon-quotidien/enfance-3-11-ans/centre-de-loisirs/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1054,8 +1279,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.ccfg.fr/9927-inscriptions.htm" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.ccfg.fr/9927-inscriptions.htm" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="11"
@@ -1086,8 +1311,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.ccfg.fr/9927-inscriptions.htm" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.ccfg.fr/9927-inscriptions.htm" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1118,8 +1343,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://ccpaysrochois.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://ccpaysrochois.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="6"
@@ -1150,8 +1375,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.st-julien-en-genevois.fr/demarches-services/vos-demarches/particuliers/espace-citoyen-des-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.st-julien-en-genevois.fr/demarches-services/vos-demarches/particuliers/espace-citoyen-des-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min=""
@@ -1182,8 +1407,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.scionzier.fr/vivre-ensemble/enfance-jeunesse-famille/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.scionzier.fr/vivre-ensemble/enfance-jeunesse-famille/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1214,8 +1439,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.mjcviry74.fr/index.php/secteurenfants1" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.mjcviry74.fr/index.php/secteurenfants1" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1246,8 +1471,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://cluses.portail-familles.app/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://cluses.portail-familles.app/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1278,8 +1503,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.logicielcantine.fr/cruseilles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.logicielcantine.fr/cruseilles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1310,8 +1535,40 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.epagnymetztessy.fr/mes-demarches/vie-scolaire-et-extrascolaire/acceder-au-portail-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.epagnymetztessy.fr/mes-demarches/vie-scolaire-et-extrascolaire/acceder-au-portail-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min=""
+        data-age-max="" data-min="84" data-prix="646.0"
+        data-jours="7,1,2,3,4,5,6" data-sem="ete:1,2,3,4,5,6,7,8"
+        data-recherche="centre les chamois — séjour « les trappeurs font de la grimpe » arâches-la-frasse ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🧗</span>Centre Les Chamois — séjour « Les Trappeurs font de la grimpe »</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Arâches-la-Frasse</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>84 min · 90,0 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="ete" data-n="Été" data-s="1,2,3,4,5,6,7,8" data-d="5 → 11 juil.|12 → 18 juil.|19 → 25 juil.|26 juil. → 1 août|2 → 8 août|9 → 15 août|16 → 22 août|23 → 29 août" data-resume="5 → 29 août"><b>Été</b> 5 → 29 août</span></p>
+            <div class="prix">646 € pour 6 nuits (pension complète) ; convoyage en option 150 € depuis Lyon, 250 € depuis Paris.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
+              <span class="type">Tout mélangé</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">escalade en falaise, accrobranche, ferme, bivouac, veillées</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://leschamois.org/sejours-montagne-colonie-vacances-ete-trappeurs-grimpe-escalade-randonnee/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1342,8 +1599,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://parents.logiciel-enfance.fr/argonay" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://parents.logiciel-enfance.fr/argonay" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="5"
@@ -1374,8 +1631,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://famille-sallanches.ciril.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://famille-sallanches.ciril.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="5"
@@ -1406,8 +1663,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://unca-voile.fr/ecole-de-voile/stages/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://unca-voile.fr/ecole-de-voile/stages/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="6"
@@ -1438,8 +1695,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.espace-citoyens.net/annecy-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.espace-citoyens.net/annecy-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1470,8 +1727,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.espace-citoyens.net/annecy-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.espace-citoyens.net/annecy-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1502,8 +1759,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.espace-citoyens.net/annecy-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.espace-citoyens.net/annecy-familles/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1534,8 +1791,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.lepolyedre.fr/accueil-loisirs/vacances-scolaires" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.lepolyedre.fr/accueil-loisirs/vacances-scolaires" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1566,8 +1823,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://espacefamille.aiga.fr/index.html?dossier=11696180&amp;124132" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://espacefamille.aiga.fr/index.html?dossier=11696180&amp;124132" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1598,8 +1855,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.mjcarchipelsud.com/contact-inscription" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.mjcarchipelsud.com/contact-inscription" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1630,8 +1887,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.forumdesromains.org/inscriptions-accueils-de-loisirs-enfant-3-10-ans-mercredis-et-vacances-annecy/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.forumdesromains.org/inscriptions-accueils-de-loisirs-enfant-3-10-ans-mercredis-et-vacances-annecy/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="7"
@@ -1662,8 +1919,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://annecycsavhandball.com/stages" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://annecycsavhandball.com/stages" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min="3"
@@ -1694,8 +1951,8 @@
             
           </div>
         </details>
-        <a class="lien" href="mailto:ecolecirque@cscparmelan.fr" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="mailto:ecolecirque@cscparmelan.fr" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#2A9D8F" data-types="nature" data-age-min="5"
@@ -1726,8 +1983,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.srva.info/lecole-de-voile/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.srva.info/lecole-de-voile/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="4"
@@ -1758,8 +2015,136 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esf-grand-bo.com/cours-alpin/enfants/cours-et-garderie/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.esf-grand-bo.com/cours-alpin/enfants/cours-et-garderie/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min=""
+        data-age-max="" data-min="90" data-prix="250.0"
+        data-jours="1,2,3,4,5" data-sem="hiver:1"
+        data-recherche="atelier aaa — stage vacances hiver (cinéma d&#x27;animation) annecy ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎭</span>Atelier AAA — Stage Vacances Hiver (cinéma d&#x27;animation)</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annecy</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>90 min · 98,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="hiver" data-n="Hiver" data-s="1" data-d="15 → 21 fév." data-resume="15 → 21 fév."><b>Hiver</b> 15 → 21 fév.</span></p>
+            <div class="prix">250 € tarif jeune (moins de 18 ans et étudiants), 300 € tarif adulte ; 12 places ; stage ouvert à tous publics.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">cinéma d&#x27;animation : stop-motion, dessin animé, pixilation</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.atelieraaa.org/agenda/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#FFB703" data-types="arts" data-age-min=""
+        data-age-max="" data-min="90" data-prix="250.0"
+        data-jours="1,2,3,4,5" data-sem="printemps:1"
+        data-recherche="atelier aaa — stages vacances printemps (cinéma d&#x27;animation) annecy ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎭</span>Atelier AAA — Stages Vacances Printemps (cinéma d&#x27;animation)</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annecy</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>90 min · 98,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">250 € tarif jeune (moins de 18 ans et étudiants), 300 € tarif adulte ; 12 places.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 2.4-2 3.3-4 3.3h-1.3a1.7 1.7 0 0 0-1.2 2.9c.6.7.3 2.3-2 2.3z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10" r=".9"/></svg></span>
+              <span class="type">Créatif</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">cinéma d&#x27;animation : stop-motion, dessin animé, pixilation</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.atelieraaa.org/agenda/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="6"
+        data-age-max="11" data-min="90" data-prix="485.0"
+        data-jours="1,2,3,4,5" data-sem="printemps:1,2"
+        data-recherche="ufoval — séjour « les poneys de la y&#x27;haute » annecy ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🐴</span>Ufoval — séjour « Les poneys de la Y&#x27;Haute »</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annecy</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>90 min · 98,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="printemps" data-n="Printemps" data-s="1,2" data-d="12 → 18 avr.|19 → 25 avr." data-resume="12 → 25 avr."><b>Printemps</b> 12 → 25 avr.</span></p>
+            <div class="prix">485 € les 5 jours (461 € avant le 15/12/2026) ; 650 € les 7 jours ; 1 185 € les 14 jours.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
+              <span class="type">Sport</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 11 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">équitation : soins aux poneys, manège, balades en forêt</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://ufoval.fol74.org/sejours-colonies-de-vacances-a-la-montagne/les-poneys-de-la-yhaute-1" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="6"
+        data-age-max="11" data-min="90" data-prix="485.0"
+        data-jours="1,2,3,4,5" data-sem="printemps:1,2"
+        data-recherche="ufoval — séjour « multi natur&#x27;aventures » annecy ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🏹</span>Ufoval — séjour « Multi Natur&#x27;aventures »</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Annecy</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>90 min · 98,6 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="printemps" data-n="Printemps" data-s="1,2" data-d="12 → 18 avr.|19 → 25 avr." data-resume="12 → 25 avr."><b>Printemps</b> 12 → 25 avr.</span></p>
+            <div class="prix">485 € les 5 jours (461 € avant le 15/12/2026) ; 650 € les 7 jours ; 1 185 € les 14 jours.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.5L12 16.5 7 19.2l1.1-5.5L4 9.8l5.6-.7z"/></svg></span>
+              <span class="type">Tout mélangé</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 6 à 11 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">multi-activités nature : tyrolienne, tir à l&#x27;arc, bmx, ferme, grands jeux</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://ufoval.fol74.org/sejours-colonies-de-vacances-a-la-montagne/multi-naturaventures-1" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="9"
@@ -1790,8 +2175,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esf-laclusaz.com/enfants/stages-snowboard/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.esf-laclusaz.com/enfants/stages-snowboard/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1822,8 +2207,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://espacefamille.aiga.fr/11698836" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://espacefamille.aiga.fr/11698836" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -1854,8 +2239,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://fol74.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://fol74.portail-defi.net/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="5"
@@ -1886,8 +2271,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://centre-equestre-cyclamens.fr/fr/page/stage-vacances-scolaires" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://centre-equestre-cyclamens.fr/fr/page/stage-vacances-scolaires" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="6"
@@ -1918,8 +2303,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esf-saintgervais.com/enfants/cours-ski-flocon-etoile-or/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.esf-saintgervais.com/enfants/cours-ski-flocon-etoile-or/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min=""
@@ -1950,8 +2335,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.avironsevrier.fr/stages" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.avironsevrier.fr/stages" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min=""
@@ -1982,8 +2367,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://annecysupclub.com/cours-et-stages-paddle/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://annecysupclub.com/cours-et-stages-paddle/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min=""
@@ -2014,8 +2399,40 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.kayak-sevrier.com/page/211873-accueil" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.kayak-sevrier.com/page/211873-accueil" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min=""
+        data-age-max="" data-min="96" data-prix=""
+        data-jours="7,1,2,3,4,5,6" data-sem="ete:1,2,3"
+        data-recherche="école de hockey saint-gervais — camps d&#x27;été 2027 saint-gervais-les-bains ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🏒</span>École de Hockey Saint-Gervais — camps d&#x27;été 2027</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Saint-Gervais-les-Bains</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>96 min · 105,5 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="ete" data-n="Été" data-s="1,2,3" data-d="5 → 11 juil.|12 → 18 juil.|19 → 25 juil." data-resume="5 → 25 juil."><b>Été</b> 5 → 25 juil.</span></p>
+            <div class="prix">Tarifs 2027 annoncés « très prochainement » sur le site ; pré-inscriptions ouvertes depuis le 21 novembre 2026.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5z"/></svg></span>
+              <span class="type">Sport</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">hockey sur glace : camp intensif (glace + préparation hors glace)</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.ecole-hockey-saint-gervais.com/pr%C3%A9-inscription-stage-2027-353-0-0-0.html" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="5"
@@ -2046,8 +2463,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.montblancescalade.com/stage-escalade-enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.montblancescalade.com/stage-escalade-enfants/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="4"
@@ -2078,8 +2495,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://foyerdanimation.com/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://foyerdanimation.com/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#118AB2" data-types="ski" data-age-min="5"
@@ -2110,8 +2527,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.esfchamonix.com/enfants/cours-ski/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.esfchamonix.com/enfants/cours-ski/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#2A9D8F" data-types="nature" data-age-min="4"
@@ -2142,8 +2559,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.chamonix-guides.com/fr/activites/details/multi-activites-cham-mini-loup-hiver" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.chamonix-guides.com/fr/activites/details/multi-activites-cham-mini-loup-hiver" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#EF476F" data-types="sport" data-age-min="6"
@@ -2174,8 +2591,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.chamonix-guides.com/fr/activites/details/escalade-stage-escalade-6-9-ans-paques-toussaint" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.chamonix-guides.com/fr/activites/details/escalade-stage-escalade-6-9-ans-paques-toussaint" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="3"
@@ -2206,8 +2623,8 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.espace-citoyens.net/mairie-rumilly74/espace-citoyens/Home/AccueilPublic" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.espace-citoyens.net/mairie-rumilly74/espace-citoyens/Home/AccueilPublic" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article>
 
       <article class="carte" style="--c:#7B61FF" data-types="multi" data-age-min="7"
@@ -2238,8 +2655,40 @@
             
           </div>
         </details>
-        <a class="lien" href="https://www.megeve-ski.com/enfants/stage-multiglisses/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://www.megeve-ski.com/enfants/stage-multiglisses/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </article>
+
+      <article class="carte" style="--c:#2A9D8F" data-types="nature" data-age-min="4"
+        data-age-max="13" data-min="102" data-prix="650.0"
+        data-jours="7,1,2,3,4,5" data-sem="printemps:1"
+        data-recherche="stages trappeurs megève megève ">
+        <details class="bloc">
+          <summary>
+            <h3><span class="lg" aria-hidden="true">🎨</span>Stages Trappeurs Megève</h3>
+            <p class="lieu"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>Megève</b><span class="dist"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13l1.6-4.3A2 2 0 0 1 8.5 7h7a2 2 0 0 1 1.9 1.7L19 13v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg>102 min · 107,0 km de Lugrin</span></p>
+            <p class="dates"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> <span class="q" data-p="printemps" data-n="Printemps" data-s="1" data-d="12 → 18 avr." data-resume="12 → 18 avr."><b>Printemps</b> 12 → 18 avr.</span></p>
+            <div class="prix">650 € la semaine complète (6 jours, 10h-16h), 30 places par semaine ; pas d&#x27;hébergement.</div>
+            <span class="plis">Le détail<span class="chev" aria-hidden="true"></span></span>
+          </summary>
+          <div class="corps">
+            <header class="carte-tete">
+              <span class="pastille"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 6 12h4l-3 5h10l-3-5h4z"/><path d="M12 17v3.5"/></svg></span>
+              <span class="type">Plein air</span>
+              <span class="cat" style="--cc:#EF476F">Stage vacances</span>
+            </header>
+            <p class="faits">
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg> 4 à 13 ans</span>
+              <span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> la journée ou la semaine</span>
+            </p>
+            
+            <p class="tags"><span class="tag">nature : cani-rando, forêt, ferme, ateliers créatifs</span></p>
+            
+            
+          </div>
+        </details>
+        <p class="cta-note">Page d&#x27;inscription annoncée par la structure</p>
+        <a class="lien" href="https://monitrice.fr/" target="_blank" rel="noopener">S&#x27;inscrire <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       </article></div>
   <p class="vide-msg" id="vide" hidden>Rien pour ces critères.<br>Élargis la distance, l'âge ou le budget.</p>
 </main>
