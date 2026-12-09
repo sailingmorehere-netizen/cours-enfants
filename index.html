@@ -121,6 +121,7 @@
   .qs[hidden]{display:none}
   body.qs-ouvert{padding-bottom:70vh}
   .qs-tete{display:flex;align-items:center;gap:8px;flex:none}
+  .qs-aide{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--doux)}
   .qs-et{margin:0;flex:1 1 auto;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
   .qs-ret{flex:none;width:44px;height:44px;margin:-4px 0 0 -8px;border:0;border-radius:50%;background:transparent;
     color:var(--encre);font:inherit;font-size:22px;font-weight:900;line-height:1;cursor:pointer}
@@ -2388,7 +2389,7 @@
 const cartes = [...document.querySelectorAll('.carte')];
 const age = document.getElementById('age'), dist = document.getElementById('dist'), prix = document.getElementById('prix');
 const RAYON = +dist.max, DEF = +dist.value;
-const S = { age: 10, dist: DEF, prix: 300, type: '', jours: null, p: '', s: 0 };
+const S = { age: 10, dist: DEF, prix: 300, types: [], jours: null, p: '', s: 0 };
 const QK = 'ptv_questions_v1';
 let QN = 0, QVU = false, QFOC = null, QRET = false;
 /* QREP : vrai seulement quand le visiteur a repondu lui-meme. Le questionnaire n'arrive
@@ -2406,7 +2407,7 @@ function match(el, s) {
   const okDist = (+el.dataset.min) <= s.dist;
   const pv = el.dataset.prix === '' ? null : +el.dataset.prix;
   const okPrix = s.prix >= 300 || pv === null || pv <= s.prix;
-  const okType = !s.type || el.dataset.types.split(' ').includes(s.type);
+  const okType = !s.types.length || el.dataset.types.split(' ').some(t => s.types.includes(t));
   const j = el.dataset.jours.split(',').filter(Boolean).map(Number);
   const okJours = !s.jours || (s.jours === 5 ? j.some(x => x >= 5) : j.some(x => x >= 1 && x <= 4));
   let okSem = true;
@@ -2421,8 +2422,12 @@ function match(el, s) {
 }
 
 const libType = () => {
-  const b = document.querySelector('#activites .chip[aria-pressed="true"]');
-  return b && b.dataset.type ? b.textContent.trim().replace(/\s+/g, ' ') : 'toute activité';
+  if (!S.types.length) return 'toute activité';
+  const m = {};
+  document.querySelectorAll('#activites .chip').forEach(b => {
+    if (b.dataset.type) m[b.dataset.type] = b.textContent.trim().replace(/\s+/g, ' ');
+  });
+  return S.types.map(t => m[t] || t).join(' + ');
 };
 const libQuand = () => {
   const b = document.querySelector('#quand .chip[aria-pressed="true"]');
@@ -2432,7 +2437,7 @@ const libJours = () => S.jours === 1 ? '1 journée' : S.jours === 5 ? '5 jours e
 
 function dessiner() {
   age.value = S.age; dist.value = S.dist; prix.value = S.prix;
-  document.querySelectorAll('#activites .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === S.type)));
+  document.querySelectorAll('#activites .chip').forEach(b => b.setAttribute('aria-pressed', String(S.types.includes(b.dataset.type))));
   document.querySelectorAll('#quand .chip').forEach(b =>
     b.setAttribute('aria-pressed', String(S.p ? (b.dataset.p === S.p && +b.dataset.s === S.s) : b.dataset.p === '')));
   document.querySelectorAll('#duree .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.jours === S.jours)));
@@ -2440,7 +2445,7 @@ function dessiner() {
   $('dist-out').textContent = S.dist + ' min';
   $('prix-out').textContent = S.prix >= 300 ? 'peu importe' : '≤ ' + S.prix + ' €';
   $('resume').textContent = [S.age + ' ans', S.dist + ' min', S.prix < 300 ? '≤ ' + S.prix + ' €' : '',
-    S.type ? libType() : '', libJours(), S.p ? libQuand() : ''].filter(Boolean).join(' · ');
+    S.types.length ? libType() : '', libJours(), S.p ? libQuand() : ''].filter(Boolean).join(' · ');
   let n = 0;
   cartes.forEach(el => {
     const ok = match(el, S); el.hidden = !ok; if (ok) n++;
@@ -2462,7 +2467,7 @@ function dessiner() {
 /* Ce que compte chaque réponse : sur toutes les fiches, pour que les nombres restent stables. */
 const compteAge = a => cartes.filter(el => match(el, Object.assign({}, S, { age: a }))).length;
 const compteQuand = (p, s) => cartes.filter(el => match(el, Object.assign({}, S, { p, s }))).length;
-const compteType = t => cartes.filter(el => match(el, Object.assign({}, S, { type: t }))).length;
+const compteType = t => cartes.filter(el => match(el, Object.assign({}, S, { types: t ? [t] : [] }))).length;
 const compteDist = d => cartes.filter(el => match(el, Object.assign({}, S, { dist: d }))).length;
 const nb = n => n === 1 ? '1 fiche' : n + ' fiches';
 
@@ -2490,10 +2495,11 @@ function corps() {
   } else if (QN === 2) {
     h += '<h2 id="qs-t" tabindex="-1">Quelle activité ?</h2>';
     /* « Peu importe » en tête, bouton comme les autres (demande de Nicolas, 06/12/2026). */
-    h += bouton('type', '', 'Peu importe', compteType(''), QREP && !S.type);
+    h += '<p class="qs-aide">Tu peux en choisir plusieurs, puis appuyer sur Suivant.</p>';
+    h += bouton('type', '', 'Peu importe', compteType(''), QREP && !S.types.length);
     document.querySelectorAll('#activites .chip').forEach(b => {
       const t = b.dataset.type; if (!t) return;
-      h += bouton('type', t, b.textContent.trim().replace(/\s+/g, ' '), compteType(t), QREP && S.type === t);
+      h += bouton('type', t, b.textContent.trim().replace(/\s+/g, ' '), compteType(t), S.types.includes(t));
     });
   } else if (QN === 3) {
     h += '<h2 id="qs-t" tabindex="-1">Jusqu\'où rouler ?</h2>';
@@ -2501,7 +2507,7 @@ function corps() {
   } else {
     h += '<h2 id="qs-t" tabindex="-1">Voilà ce qu\'on a</h2><ul class="qs-rec">';
     [['Âge', 0, S.age + ' ans'], ['Quand', 1, S.p ? libQuand() : 'toutes les vacances'],
-     ['Activité', 2, S.type ? libType() : 'toute activité'], ['Route', 3, S.dist + ' min']]
+     ['Activité', 2, S.types.length ? libType() : 'toute activité'], ['Route', 3, S.dist + ' min']]
       .forEach(([t, i, v]) => h += '<li><span><b>' + t + '</b><br>' + v +
         '</span><button type="button" class="qs-m" data-a="modif" data-v="' + i + '" aria-label="Changer ' + t +
         '">changer</button></li>');
@@ -2509,7 +2515,7 @@ function corps() {
   }
   /* L'activité a son « Peu importe » en tête : pas de doublon en bas. */
   if (QN < 4 && QN !== 2) h += '<button type="button" class="qs-b qs-l2" data-a="peu">Peu importe</button>';
-  if (QN < 4) h += '<button type="button" class="qs-b qs-p qs-pas" data-a="suivant">Passer</button>';
+  if (QN < 4) h += '<button type="button" class="qs-b qs-p qs-pas" data-a="suivant">' + (QN === 2 ? 'Suivant' : 'Passer') + '</button>';
   else h += '<button type="button" class="qs-b qs-p" data-a="fin">Voir les activités</button>';
   return h;
 }
@@ -2560,12 +2566,17 @@ function clic(ev) {
   }
   if (a === 'age') { S.age = +v; QREP = true; REP.age = true; }
   else if (a === 'quand') { const [p, s] = v.split('|'); S.p = p; S.s = +s; QREP = true; REP.quand = true; }
-  else if (a === 'type') { S.type = v; QREP = true; REP.type = true; }
+  else if (a === 'type') {
+    if (!v) S.types = [];
+    else if (S.types.includes(v)) S.types = S.types.filter(x => x !== v);
+    else S.types = S.types.concat([v]);
+    QREP = true; REP.type = true; dessiner(); garder(); rendre(); return;   /* multi-choix : on reste */
+  }
   else if (a === 'dist') { S.dist = +v; QREP = true; REP.dist = true; }
   else if (a === 'peu') {
     if (QN === 0) { S.age = 10; REP.age = true; }
     else if (QN === 1) { S.p = ''; S.s = 0; REP.quand = true; }
-    else if (QN === 2) { S.type = ''; REP.type = true; }
+    else if (QN === 2) { S.types = []; REP.type = true; }
     else if (QN === 3) { S.dist = DEF; REP.dist = true; }
     QREP = true;
   }
@@ -2581,14 +2592,20 @@ function clic(ev) {
 age.oninput = () => { S.age = +age.value; dessiner(); };
 dist.oninput = () => { S.dist = +dist.value; dessiner(); };
 prix.oninput = () => { S.prix = +prix.value; dessiner(); };
-document.querySelectorAll('#activites .chip').forEach(b => b.onclick = () => { S.type = b.dataset.type; dessiner(); });
+document.querySelectorAll('#activites .chip').forEach(b => b.onclick = () => {
+  const t = b.dataset.type || '';
+  if (!t) S.types = [];
+  else if (S.types.includes(t)) S.types = S.types.filter(x => x !== t);
+  else S.types = S.types.concat([t]);
+  dessiner();
+});
 document.querySelectorAll('#quand .chip').forEach(b => b.onclick = () => {
   S.p = b.dataset.p; S.s = b.dataset.p ? +b.dataset.s : 0; dessiner();
 });
 document.querySelectorAll('#duree .chip').forEach(b => b.onclick = () => {
   S.jours = S.jours === +b.dataset.jours ? null : +b.dataset.jours; dessiner();
 });
-$('reinit').onclick = () => { Object.assign(S, { age: 10, dist: DEF, prix: 300, type: '', jours: null, p: '', s: 0 });
+$('reinit').onclick = () => { Object.assign(S, { age: 10, dist: DEF, prix: 300, types: [], jours: null, p: '', s: 0 });
   /* Remise a zero = plus aucune reponse : le questionnaire repart vierge lui aussi. */
   QREP = false; REP.age = REP.quand = REP.type = REP.dist = false; dessiner(); };
 
@@ -2597,7 +2614,7 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('qs')
 $('q-rouvrir').onclick = () => ouvrir(0);
 
 const memo = relire();
-if (memo) { Object.assign(S, memo); QREP = true; REP.age = REP.quand = REP.type = REP.dist = true; }
+if (memo) { Object.assign(S, memo); if (!Array.isArray(S.types)) S.types = S.type ? [S.type] : []; delete S.type; QREP = true; REP.age = REP.quand = REP.type = REP.dist = true; }
 dessiner();
 /* Première visite : le questionnaire s'ouvre, comme sur sailingmore.fr. Il ne se rouvre plus ensuite. */
 if (!memo && !QVU) setTimeout(() => ouvrir(0), 350);

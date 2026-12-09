@@ -122,6 +122,7 @@ __QS_CSS__
   .qs[hidden]{display:none}
   body.qs-ouvert{padding-bottom:70vh}
   .qs-tete{display:flex;align-items:center;gap:8px;flex:none}
+  .qs-aide{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--doux)}
   .qs-et{margin:0;flex:1 1 auto;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
   .qs-ret{flex:none;width:44px;height:44px;margin:-4px 0 0 -8px;border:0;border-radius:50%;background:transparent;
     color:var(--encre);font:inherit;font-size:22px;font-weight:900;line-height:1;cursor:pointer}
@@ -3731,7 +3732,7 @@ __QS_CSS__
 const cartes = [...document.querySelectorAll('.carte')];
 const age = document.getElementById('age'), dist = document.getElementById('dist'), budget = document.getElementById('budget');
 const RAYON = +dist.max, DEF = +dist.value, BMAX = +budget.max;
-const S = { age: 8, dist: DEF, budget: BMAX, type: '', jour: '', pays: '' };
+const S = { age: 8, dist: DEF, budget: BMAX, types: [], jour: '', pays: '' };
 const QK = 'ape_cours_v1';
 let QN = 0, QVU = false, QFOC = null, QRET = false, QREP = false;
 
@@ -3744,7 +3745,7 @@ function match(el, s) {
   const pv = el.dataset.prix === '' ? null : +el.dataset.prix;
   /* Un prix non publié n'écarte pas la fiche : on ne sait pas, on ne tranche pas. */
   const okBudget = s.budget >= BMAX || pv === null || pv <= s.budget;
-  const okType = !s.type || el.dataset.types.split(' ').includes(s.type);
+  const okType = !s.types.length || el.dataset.types.split(' ').some(t => s.types.includes(t));
   const js = el.dataset.jours.split(',').filter(Boolean);
   const okJour = !s.jour || js.includes(s.jour);
   const okPays = !s.pays || (el.dataset.pays || 'FR') === s.pays;
@@ -3752,8 +3753,12 @@ function match(el, s) {
 }
 
 const libType = () => {
-  const b = document.querySelector('#activites .chip[aria-pressed="true"]');
-  return b && b.dataset.type ? b.textContent.trim().replace(/\s+/g, ' ') : 'toute activité';
+  if (!S.types.length) return 'toute activité';
+  const m = {};
+  document.querySelectorAll('#activites .chip').forEach(b => {
+    if (b.dataset.type) m[b.dataset.type] = b.textContent.trim().replace(/\s+/g, ' ');
+  });
+  return S.types.map(t => m[t] || t).join(' + ');
 };
 const libJour = () => {
   const b = document.querySelector('#jours .chip[aria-pressed="true"]');
@@ -3762,13 +3767,13 @@ const libJour = () => {
 
 function dessiner() {
   age.value = S.age; dist.value = S.dist; budget.value = S.budget;
-  document.querySelectorAll('#activites .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === S.type)));
+  document.querySelectorAll('#activites .chip').forEach(b => b.setAttribute('aria-pressed', String(S.types.includes(b.dataset.type))));
   document.querySelectorAll('#jours .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jour === S.jour)));
   document.querySelectorAll('#pays .chip').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pays || '') === S.pays)));
   $('age-out').textContent = S.age + ' ans';
   $('dist-out').textContent = S.dist + ' min';
   $('budget-out').textContent = S.budget >= BMAX ? 'peu importe' : '≤ ' + S.budget + ' €/an';
-  $('resume').textContent = [S.age + ' ans', S.jour ? libJour() : '', S.type ? libType() : '',
+  $('resume').textContent = [S.age + ' ans', S.jour ? libJour() : '', S.types.length ? libType() : '',
     S.dist + ' min', S.budget < BMAX ? '≤ ' + S.budget + ' €' : ''].filter(Boolean).join(' · ');
   let n = 0;
   cartes.forEach(el => { const ok = match(el, S); el.hidden = !ok; if (ok) n++; });
@@ -3778,7 +3783,7 @@ function dessiner() {
 }
 
 const compteAge = a => cartes.filter(el => match(el, Object.assign({}, S, { age: a }))).length;
-const compteType = t => cartes.filter(el => match(el, Object.assign({}, S, { type: t }))).length;
+const compteType = t => cartes.filter(el => match(el, Object.assign({}, S, { types: t ? [t] : [] }))).length;
 const compteJour = j => cartes.filter(el => match(el, Object.assign({}, S, { jour: j }))).length;
 const compteDist = d => cartes.filter(el => match(el, Object.assign({}, S, { dist: d }))).length;
 const nb = n => n === 1 ? '1 cours' : n + ' cours';
@@ -3803,10 +3808,11 @@ function corps() {
     h += bouton('jour', 'soir', 'En soirée, après l\'école', compteJour('soir'), QREP && S.jour === 'soir');
   } else if (QN === 2) {
     h += '<h2 id="qs-t" tabindex="-1">Quelle activité ?</h2>';
-    h += bouton('type', '', 'Peu importe', compteType(''), QREP && !S.type);
+    h += '<p class="qs-aide">Tu peux en choisir plusieurs, puis appuyer sur Suivant.</p>';
+    h += bouton('type', '', 'Peu importe', compteType(''), QREP && !S.types.length);
     document.querySelectorAll('#activites .chip').forEach(b => {
       const t = b.dataset.type; if (!t) return;
-      h += bouton('type', t, b.textContent.trim().replace(/\s+/g, ' '), compteType(t), QREP && S.type === t);
+      h += bouton('type', t, b.textContent.trim().replace(/\s+/g, ' '), compteType(t), S.types.includes(t));
     });
   } else if (QN === 3) {
     h += '<h2 id="qs-t" tabindex="-1">Jusqu\'où rouler ?</h2>';
@@ -3814,14 +3820,14 @@ function corps() {
   } else {
     h += '<h2 id="qs-t" tabindex="-1">Voilà ce qu\'on a</h2><ul class="qs-rec">';
     [['Âge', 0, S.age + ' ans'], ['Jour', 1, S.jour ? libJour() : 'tous les jours'],
-     ['Activité', 2, S.type ? libType() : 'toute activité'], ['Route', 3, S.dist + ' min']]
+     ['Activité', 2, S.types.length ? libType() : 'toute activité'], ['Route', 3, S.dist + ' min']]
       .forEach(([t, i, v]) => h += '<li><span><b>' + t + '</b><br>' + v +
         '</span><button type="button" class="qs-m" data-a="modif" data-v="' + i + '" aria-label="Changer ' + t +
         '">changer</button></li>');
     h += '</ul>';
   }
   if (QN < 4 && QN !== 1 && QN !== 2) h += '<button type="button" class="qs-b qs-l2" data-a="peu">Peu importe</button>';
-  if (QN < 4) h += '<button type="button" class="qs-b qs-p" data-a="suivant">Passer</button>';
+  if (QN < 4) h += '<button type="button" class="qs-b qs-p" data-a="suivant">' + (QN === 2 ? 'Suivant' : 'Passer') + '</button>';
   else h += '<button type="button" class="qs-b qs-p" data-a="fin">Voir les cours</button>';
   return h;
 }
@@ -3868,10 +3874,15 @@ function clic(ev) {
   if (a === 'retour') { if (QN > 0) { QN--; dessiner(); rendre(); } else { fermer(); } return; }
   if (a === 'age') { S.age = +v; QREP = true; }
   else if (a === 'jour') { S.jour = v; QREP = true; }
-  else if (a === 'type') { S.type = v; QREP = true; }
+  else if (a === 'type') {
+    if (!v) S.types = [];
+    else if (S.types.includes(v)) S.types = S.types.filter(x => x !== v);
+    else S.types = S.types.concat([v]);
+    QREP = true; dessiner(); garder(); rendre(); return;   /* on ne saute pas : plusieurs choix possibles */
+  }
   else if (a === 'dist') { S.dist = +v; QREP = true; }
   else if (a === 'peu') {
-    if (QN === 0) S.age = 8; else if (QN === 1) S.jour = ''; else if (QN === 2) S.type = ''; else if (QN === 3) S.dist = DEF;
+    if (QN === 0) S.age = 8; else if (QN === 1) S.jour = ''; else if (QN === 2) S.types = []; else if (QN === 3) S.dist = DEF;
     QREP = true;
   }
   else if (a === 'modif') { QN = +v; QRET = true; dessiner(); rendre(); return; }
@@ -3885,11 +3896,17 @@ function clic(ev) {
 age.oninput = () => { S.age = +age.value; dessiner(); };
 dist.oninput = () => { S.dist = +dist.value; dessiner(); };
 budget.oninput = () => { S.budget = +budget.value; dessiner(); };
-document.querySelectorAll('#activites .chip').forEach(b => b.onclick = () => { S.type = b.dataset.type; dessiner(); });
+document.querySelectorAll('#activites .chip').forEach(b => b.onclick = () => {
+  const t = b.dataset.type || '';
+  if (!t) S.types = [];
+  else if (S.types.includes(t)) S.types = S.types.filter(x => x !== t);
+  else S.types = S.types.concat([t]);
+  dessiner();
+});
 document.querySelectorAll('#jours .chip').forEach(b => b.onclick = () => { S.jour = b.dataset.jour; dessiner(); });
 document.querySelectorAll('#pays .chip').forEach(b => b.onclick = () => { S.pays = b.dataset.pays || ''; dessiner(); });
 $('reinit').onclick = () => {
-  Object.assign(S, { age: 8, dist: DEF, budget: BMAX, type: '', jour: '', pays: '' });
+  Object.assign(S, { age: 8, dist: DEF, budget: BMAX, types: [], jour: '', pays: '' });
   QREP = false; dessiner();
 };
 
@@ -3898,7 +3915,7 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('qs')
 $('q-rouvrir').onclick = () => ouvrir(0);
 
 const memo = relire();
-if (memo) { Object.assign(S, memo); QREP = true; }
+if (memo) { Object.assign(S, memo); if (!Array.isArray(S.types)) S.types = S.type ? [S.type] : []; delete S.type; QREP = true; }
 dessiner();
 if (!memo && !QVU) setTimeout(() => ouvrir(0), 350);
 
